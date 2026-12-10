@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.0.7</title>
+<title>Droid Tycoon Reference v7.0.8</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -560,7 +560,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.0.7</h1>
+<h1>Droid Tycoon Reference v7.0.8</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -577,14 +577,14 @@
 </div>
 </div>
 <div class="field">
-<div class="label">Cycle</div>
-<select aria-label="Super Rebirth cycle" class="control" id="cycleSel">
-<option value="1">Cycle 1</option>
-<option value="2">Cycle 2</option>
-<option value="3">Cycle 3</option>
-<option value="4">Cycle 4</option>
-<option value="5">Cycle 5</option>
-<option value="6">Cycle 6</option>
+<div class="label">Path</div>
+<select aria-label="Super Rebirth path" class="control" id="cycleSel">
+<option value="1">Path 1</option>
+<option value="2">Path 2</option>
+<option value="3">Path 3</option>
+<option value="4">Path 4</option>
+<option value="5">Path 5</option>
+<option value="6">Path 6</option>
 </select>
 </div>
 <div class="field">
@@ -622,7 +622,7 @@
 <div class="listtool">
 <div class="label">Sort</div>
 <select aria-label="Sort mode" class="control" id="sortSel">
-<option value="first">First Rebirth</option>
+<option value="first">Next Rebirth</option>
 <option value="last">Last Rebirth</option>
 <option value="variance">Variance</option>
 <option value="alpha">Alphabetical</option>
@@ -649,7 +649,7 @@
 </div>
 <div class="reset-bottom">
 <div class="reset-grid">
-<button class="control reset-btn" id="resetCycleBtn" type="button">Reset current cycle</button>
+<button class="control reset-btn" id="resetCycleBtn" type="button">Reset current path</button>
 <button class="control reset-btn danger" id="resetAllBtn" type="button">Reset all progress</button>
 </div>
 </div>
@@ -7841,7 +7841,12 @@ function throughValue(row, target) {
   return last;
 }
 
-function firstRequired(row) { return row.requirements[0]?.[0] ?? null; }
+function nextRequired(row, current, target) {
+  for (const [rb] of row.requirements) {
+    if (rb > current && rb <= target) return rb;
+  }
+  return null;
+}
 function rarityChip(cls, text, fullName = '') {
   const detail = fullName ? ` title="${fullName} rarity" aria-label="${fullName} rarity"` : '';
   return `<span class="chip ${cls}"${detail}>${text}</span>`;
@@ -8154,8 +8159,8 @@ function render() {
     const directThrough = throughValue(row, targetRebirth);
     const fusionThrough = fusionKeeps.length ? Math.max(...fusionKeeps.map((keep) => keep.rb)) : null;
     const through = Math.max(...[directThrough, fusionThrough].filter((value) => value !== null));
-    const firstValues = [firstRequired(row), ...fusionKeeps.map((keep) => keep.rb)].filter((value) => value !== null);
-    const first = firstValues.length ? Math.min(...firstValues) : 0;
+    const firstValues = [nextRequired(row, currentRebirth, targetRebirth), ...fusionKeeps.map((keep) => keep.rb)].filter((value) => value !== null);
+    const first = firstValues.length ? Math.min(...firstValues) : Number.POSITIVE_INFINITY;
     const last = through;
     const sellable = own > 0 && !fusionKeeps.length && (directThrough === null ? !!row.supportOnly : directThrough <= currentRebirth);
     const fusionSearch = fusionKeeps.map((keep) => keep.result).join(' ').toLowerCase();
@@ -8336,12 +8341,12 @@ els.dupProfileBtn.addEventListener('click', duplicateActiveProfile);
 els.deleteProfileBtn.addEventListener('click', deleteActiveProfile);
 els.resetCycleBtn.addEventListener('click', () => {
   const cycle = els.cycleSel.value;
-  if (!confirm(`Reset all saved progress for Cycle ${cycle}? This cannot be undone.`)) return;
+  if (!confirm(`Reset all saved progress for Path ${cycle}? This cannot be undone.`)) return;
   clearCycleProgress(cycle);
   render();
 });
 els.resetAllBtn.addEventListener('click', () => {
-  if (!confirm('Reset all saved progress for every cycle? This cannot be undone.')) return;
+  if (!confirm('Reset all saved progress for every path? This cannot be undone.')) return;
   clearAllProgress();
   state.uiCycle = '1';
   state.uiCurrent = '0';
