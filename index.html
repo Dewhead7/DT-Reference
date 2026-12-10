@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.0.6</title>
+<title>Droid Tycoon Reference v7.0.7</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -245,10 +245,10 @@
   .next-req-pill.beskar { color: #394150; background: linear-gradient(180deg, #fbfcfe, #d8dde5 50%, #b1bac7); border-color: #9ca3af; }
   .next-req-pill.galactic { color: #fff; background: linear-gradient(180deg, #b39af8 0%, #8b5cf6 52%, #6d28d9 100%); border-color: #8b5cf6; }
   .next-req-pill.stellar { color: #3f3200; background: linear-gradient(180deg, #fff28c 0%, #f0ca37 55%, #d6a60b 100%); border-color: #f1c232; }
-  .next-req-pill.kyber { color: #062b12; background: linear-gradient(180deg, #c8ffd4 0%, #57ed7b 52%, #18a847 100%); border-color: #62f285; text-shadow: 0 0 2px rgba(255,255,255,.3); }
-  .next-req-pill.kyber-blue { color: #eaf7ff; background: linear-gradient(180deg, #54c8ff 0%, #168ad5 54%, #075799 100%); border-color: #4fc3ff; }
-  .next-req-pill.kyber-purple { color: #fff; background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 54%, #5b21b6 100%); border-color: #b26cff; }
-  .next-req-pill.kyber-yellow { color: #382d00; background: linear-gradient(180deg, #fff59d 0%, #f4d33d 54%, #c69d00 100%); border-color: #ffe45e; }
+  .next-req-pill.kyber { color: #03230d; background: radial-gradient(circle at 50% 28%, #f7fff9 0 12%, #a5ffb7 27%, #38f66b 60%, #039735 100%); border-color: #78ff9a; text-shadow: 0 0 2px rgba(255,255,255,.72); box-shadow: 0 0 6px rgba(54,255,110,.52), inset 0 0 4px rgba(255,255,255,.82); }
+  .next-req-pill.kyber-blue { color: #f2fcff; background: radial-gradient(circle at 50% 28%, #f4fdff 0 12%, #8eeaff 27%, #20c8ff 60%, #0067c8 100%); border-color: #76e5ff; text-shadow: 0 0 3px rgba(0,66,120,.75); box-shadow: 0 0 6px rgba(40,202,255,.55), inset 0 0 4px rgba(255,255,255,.84); }
+  .next-req-pill.kyber-purple { color: #fff; background: radial-gradient(circle at 50% 28%, #fff4ff 0 12%, #ff9bff 27%, #ef55ff 58%, #a70bc9 100%); border-color: #ff8cff; text-shadow: 0 0 3px rgba(89,0,100,.82); box-shadow: 0 0 6px rgba(239,76,255,.58), inset 0 0 4px rgba(255,255,255,.86); }
+  .next-req-pill.kyber-yellow { color: #302600; background: radial-gradient(circle at 50% 28%, #fffef3 0 14%, #fff9a8 28%, #fff04a 60%, #d9ad00 100%); border-color: #fff477; text-shadow: 0 0 2px rgba(255,255,255,.74); box-shadow: 0 0 6px rgba(255,235,55,.56), inset 0 0 4px rgba(255,255,255,.88); }
   .next-req-pill.scourge { color: #ffe4e6; background: linear-gradient(180deg, #7f1d1d 0%, #3f0c12 56%, #170408 100%); border-color: #ef4444; }
   .max-rb-next-empty { color: var(--muted); font-size: 10px; font-weight: 700; padding-top: 1px; }
   .listbar { display: grid; grid-template-columns: 1fr 1fr .5fr; gap: 6px; margin-top: 8px; }
@@ -524,10 +524,14 @@
   .kyber-choice:hover,
   .kyber-choice:focus-visible { transform: scale(1.12); outline: 1px solid rgba(255,255,255,.9); outline-offset: 1px; }
   .kyber-choice.selected { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent); }
-  .kyber-choice.kyber { background: linear-gradient(180deg, #c8ffd4 0%, #57ed7b 52%, #18a847 100%); }
-  .kyber-choice.kyber-blue { background: linear-gradient(180deg, #54c8ff 0%, #168ad5 54%, #075799 100%); }
-  .kyber-choice.kyber-purple { background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 54%, #5b21b6 100%); }
-  .kyber-choice.kyber-yellow { background: linear-gradient(180deg, #fff59d 0%, #f4d33d 54%, #c69d00 100%); }
+  .kyber-choice.kyber { --kyber-glow: rgba(54,255,110,.72); background: radial-gradient(circle at 50% 30%, #f7fff9 0 13%, #9dffb2 30%, #32f76a 62%, #039735 100%); border-color: #78ff9a; box-shadow: 0 0 5px rgba(54,255,110,.54), inset 0 0 3px rgba(255,255,255,.84); }
+  .kyber-choice.kyber-blue { --kyber-glow: rgba(40,202,255,.74); background: radial-gradient(circle at 50% 30%, #f4fdff 0 13%, #8eeaff 30%, #20c8ff 62%, #0067c8 100%); border-color: #76e5ff; box-shadow: 0 0 5px rgba(40,202,255,.56), inset 0 0 3px rgba(255,255,255,.84); }
+  .kyber-choice.kyber-purple { --kyber-glow: rgba(239,76,255,.76); background: radial-gradient(circle at 50% 30%, #fff4ff 0 13%, #ff9bff 30%, #ef55ff 60%, #a70bc9 100%); border-color: #ff8cff; box-shadow: 0 0 5px rgba(239,76,255,.58), inset 0 0 3px rgba(255,255,255,.86); }
+  .kyber-choice.kyber-yellow { --kyber-glow: rgba(255,235,55,.74); background: radial-gradient(circle at 50% 30%, #fffef3 0 15%, #fff9a8 30%, #fff04a 62%, #d9ad00 100%); border-color: #fff477; box-shadow: 0 0 5px rgba(255,235,55,.56), inset 0 0 3px rgba(255,255,255,.88); }
+  .kyber-choice.selected.kyber,
+  .kyber-choice.selected.kyber-blue,
+  .kyber-choice.selected.kyber-purple,
+  .kyber-choice.selected.kyber-yellow { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent), 0 0 7px var(--kyber-glow); }
   .req-pill.default { --pill-bg: linear-gradient(180deg, #ffffff, #edf2f7); border-color: #d6dde7; }
   .req-pill.gold { --pill-bg: linear-gradient(180deg, #f3d96f, #c89b00); border-color: #d6a100; }
   .req-pill.diamond { --pill-bg: linear-gradient(180deg, #5ac7ff, #1d9fe0); border-color: #46b6ff; }
@@ -535,10 +539,20 @@
   .req-pill.beskar { --pill-bg: linear-gradient(180deg, #fbfcfe 0%, #d8dde5 48%, #b1bac7 100%); border-color: #9ca3af; }
   .req-pill.galactic { --pill-bg: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 52%, #6d28d9 100%); border-color: #8b5cf6; }
   .req-pill.stellar { --pill-bg: linear-gradient(180deg, #fff08a 0%, #f0c62e 55%, #d89f00 100%); --pill-fg: #3f3200; border-color: #f1c232; }
-  .req-pill.kyber { --pill-bg: linear-gradient(180deg, #c8ffd4 0%, #57ed7b 52%, #18a847 100%); --pill-fg: #062b12; border-color: #62f285; }
-  .req-pill.kyber-blue { --pill-bg: linear-gradient(180deg, #54c8ff 0%, #168ad5 54%, #075799 100%); --pill-fg: #eaf7ff; border-color: #4fc3ff; }
-  .req-pill.kyber-purple { --pill-bg: linear-gradient(180deg, #c084fc 0%, #8b5cf6 54%, #5b21b6 100%); --pill-fg: #fff; border-color: #b26cff; }
-  .req-pill.kyber-yellow { --pill-bg: linear-gradient(180deg, #fff59d 0%, #f4d33d 54%, #c69d00 100%); --pill-fg: #382d00; border-color: #ffe45e; }
+  .req-pill.kyber { --kyber-glow: rgba(54,255,110,.76); --pill-bg: radial-gradient(circle at 50% 28%, #f7fff9 0 12%, #a5ffb7 27%, #38f66b 60%, #039735 100%); --pill-fg: #03230d; border-color: #78ff9a; box-shadow: 0 0 4px rgba(54,255,110,.58), inset 0 0 3px rgba(255,255,255,.86); }
+  .req-pill.kyber-blue { --kyber-glow: rgba(40,202,255,.78); --pill-bg: radial-gradient(circle at 50% 28%, #f4fdff 0 12%, #8eeaff 27%, #20c8ff 60%, #0067c8 100%); --pill-fg: #f2fcff; border-color: #76e5ff; text-shadow: 0 0 2px rgba(0,54,100,.78); box-shadow: 0 0 4px rgba(40,202,255,.60), inset 0 0 3px rgba(255,255,255,.86); }
+  .req-pill.kyber-purple { --kyber-glow: rgba(239,76,255,.80); --pill-bg: radial-gradient(circle at 50% 28%, #fff4ff 0 12%, #ff9bff 27%, #ef55ff 58%, #a70bc9 100%); --pill-fg: #fff; border-color: #ff8cff; text-shadow: 0 0 2px rgba(86,0,98,.82); box-shadow: 0 0 4px rgba(239,76,255,.62), inset 0 0 3px rgba(255,255,255,.88); }
+  .req-pill.kyber-yellow { --kyber-glow: rgba(255,235,55,.78); --pill-bg: radial-gradient(circle at 50% 28%, #fffef3 0 14%, #fff9a8 28%, #fff04a 60%, #d9ad00 100%); --pill-fg: #302600; border-color: #fff477; box-shadow: 0 0 4px rgba(255,235,55,.60), inset 0 0 3px rgba(255,255,255,.90); }
+  .req-pill.selected.kyber,
+  .req-pill.selected.kyber-blue,
+  .req-pill.selected.kyber-purple,
+  .req-pill.selected.kyber-yellow,
+  .kyber-toggle[aria-expanded="true"].kyber,
+  .kyber-toggle[aria-expanded="true"].kyber-blue,
+  .kyber-toggle[aria-expanded="true"].kyber-purple,
+  .kyber-toggle[aria-expanded="true"].kyber-yellow {
+    box-shadow: 0 0 0 1px rgba(255,255,255,.96), 0 0 0 2px rgba(125,211,252,.95), 0 0 7px var(--kyber-glow), inset 0 0 3px rgba(255,255,255,.88);
+  }
   .req-pill.scourge { --pill-bg: linear-gradient(180deg, #7f1d1d 0%, #3f0c12 56%, #170408 100%); --pill-fg: #ffe4e6; border-color: #ef4444; }
 </style>
 </head>
@@ -546,7 +560,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.0.6</h1>
+<h1>Droid Tycoon Reference v7.0.7</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
