@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v6.0.1</title>
+<title>Droid Tycoon Reference v7.0.6</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -40,7 +40,7 @@
     color: var(--text);
   }
   .shell {
-    width: min(100vw, var(--panel-width));
+    width: min(100%, var(--panel-width));
     min-height: 100vh;
     margin: 0 auto;
     background: linear-gradient(180deg, #10131a 0%, #0c0f15 100%);
@@ -246,6 +246,10 @@
   .next-req-pill.galactic { color: #fff; background: linear-gradient(180deg, #b39af8 0%, #8b5cf6 52%, #6d28d9 100%); border-color: #8b5cf6; }
   .next-req-pill.stellar { color: #3f3200; background: linear-gradient(180deg, #fff28c 0%, #f0ca37 55%, #d6a60b 100%); border-color: #f1c232; }
   .next-req-pill.kyber { color: #062b12; background: linear-gradient(180deg, #c8ffd4 0%, #57ed7b 52%, #18a847 100%); border-color: #62f285; text-shadow: 0 0 2px rgba(255,255,255,.3); }
+  .next-req-pill.kyber-blue { color: #eaf7ff; background: linear-gradient(180deg, #54c8ff 0%, #168ad5 54%, #075799 100%); border-color: #4fc3ff; }
+  .next-req-pill.kyber-purple { color: #fff; background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 54%, #5b21b6 100%); border-color: #b26cff; }
+  .next-req-pill.kyber-yellow { color: #382d00; background: linear-gradient(180deg, #fff59d 0%, #f4d33d 54%, #c69d00 100%); border-color: #ffe45e; }
+  .next-req-pill.scourge { color: #ffe4e6; background: linear-gradient(180deg, #7f1d1d 0%, #3f0c12 56%, #170408 100%); border-color: #ef4444; }
   .max-rb-next-empty { color: var(--muted); font-size: 10px; font-weight: 700; padding-top: 1px; }
   .listbar { display: grid; grid-template-columns: 1fr 1fr .5fr; gap: 6px; margin-top: 8px; }
   .listtool { min-width: 0; }
@@ -283,6 +287,10 @@
   .need-galactic { color: #8b5cf6; text-shadow: 0 0 3px rgba(139,92,246,.25); }
   .need-stellar { color: #ffd43b; text-shadow: 0 0 3px rgba(255,212,59,.25); }
   .need-kyber { color: #62f285; text-shadow: 0 0 4px rgba(98,242,133,.32); }
+  .need-kyber-blue { color: #4fc3ff; text-shadow: 0 0 4px rgba(79,195,255,.32); }
+  .need-kyber-purple { color: #b26cff; text-shadow: 0 0 4px rgba(178,108,255,.32); }
+  .need-kyber-yellow { color: #ffe45e; text-shadow: 0 0 4px rgba(255,228,94,.28); }
+  .need-scourge { color: #fb7185; text-shadow: 0 0 4px rgba(251,113,133,.30); }
   .chip.default { color: #364152; background: var(--default-bg); border-color: #cfd6e2; }
   .chip.gold { color: #6b4a00; background: linear-gradient(180deg, #fff4c0, var(--gold-bg)); border-color: var(--gold); }
   .chip.diamond { color: #065f8f; background: linear-gradient(180deg, #effbff, var(--diamond-bg)); border-color: var(--diamond); }
@@ -304,7 +312,7 @@
   .compact .compact-row {
     display: grid;
     grid-template-columns: minmax(0, 1.02fr) max-content minmax(0, 1.38fr);
-    gap: 3px;
+    gap: 4px;
     align-items: center;
     width: 100%;
   }
@@ -331,6 +339,61 @@
     scrollbar-width: none;
   }
   .compact .compact-right::-webkit-scrollbar { display: none; }
+  .fusion-notes { display: flex; flex-wrap: wrap; gap: 3px 8px; margin: 3px 0 0 18px; min-width: 0; }
+  .fusion-note { color: #8795a8; font-size: 8px; font-weight: 800; line-height: 1.2; letter-spacing: .15px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fusion-note.recipe { color: #8ca3bd; }
+  .fusion-ingredient {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 900;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .fusion-ingredient::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 999px;
+    border: 1px solid #566173;
+    background: #242b38;
+  }
+  .fusion-ingredient.ready::before { border-color: #22c55e; background: #22c55e; box-shadow: 0 0 4px rgba(34,197,94,.35); }
+  .fusion-ingredient.lower::before { border-color: #f59e0b; background: #f59e0b; box-shadow: 0 0 4px rgba(245,158,11,.32); }
+  .fusion-ingredient.missing::before { border-style: dashed; background: transparent; }
+  .fusion-ingredient:hover,
+  .fusion-ingredient:focus-visible { color: var(--text); outline: none; text-decoration: underline; text-underline-offset: 2px; }
+  .fusion-separator { color: #596579; margin: 0 2px; }
+  .fusion-jump-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0;
+    flex: 0 0 15px;
+    line-height: 1;
+    font-size: 8px;
+    font-weight: 900;
+  }
+  .fusion-jump-badge:hover,
+  .fusion-jump-badge:focus-visible { opacity: 1; transform: translateY(-1px) scale(1.06); }
+  .fusion-jump-highlight { animation: fusion-jump-pulse 1.6s ease-out; }
+  .card[tabindex="-1"]:focus { outline: none; }
+  @keyframes fusion-jump-pulse {
+    0%, 35% { border-color: #f5c451; box-shadow: 0 0 0 2px rgba(245,196,81,.72), 0 0 18px rgba(245,196,81,.30); }
+    100% { border-color: var(--border); box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+  }
   .empty { border: 1px dashed var(--border); border-radius: 12px; padding: 18px 10px; text-align: center; color: var(--muted); font-size: 12px; margin-top: 10px; }
   .sellable-wrap { margin-top: 8px; }
   .section-head {
@@ -423,6 +486,48 @@
     color: transparent;
     text-shadow: none;
   }
+  .kyber-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 15px;
+    line-height: 1;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .kyber-toggle[aria-expanded="true"] {
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 0 0 2px rgba(125,211,252,0.95), 0 2px 6px rgba(0,0,0,0.34);
+  }
+  .kyber-popover {
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    box-shadow: 0 6px 18px rgba(0,0,0,.48);
+  }
+  .kyber-popover[hidden] { display: none; }
+  .kyber-choice {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 0 rgba(255,255,255,.14) inset;
+  }
+  .kyber-choice:hover,
+  .kyber-choice:focus-visible { transform: scale(1.12); outline: 1px solid rgba(255,255,255,.9); outline-offset: 1px; }
+  .kyber-choice.selected { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent); }
+  .kyber-choice.kyber { background: linear-gradient(180deg, #c8ffd4 0%, #57ed7b 52%, #18a847 100%); }
+  .kyber-choice.kyber-blue { background: linear-gradient(180deg, #54c8ff 0%, #168ad5 54%, #075799 100%); }
+  .kyber-choice.kyber-purple { background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 54%, #5b21b6 100%); }
+  .kyber-choice.kyber-yellow { background: linear-gradient(180deg, #fff59d 0%, #f4d33d 54%, #c69d00 100%); }
   .req-pill.default { --pill-bg: linear-gradient(180deg, #ffffff, #edf2f7); border-color: #d6dde7; }
   .req-pill.gold { --pill-bg: linear-gradient(180deg, #f3d96f, #c89b00); border-color: #d6a100; }
   .req-pill.diamond { --pill-bg: linear-gradient(180deg, #5ac7ff, #1d9fe0); border-color: #46b6ff; }
@@ -431,14 +536,18 @@
   .req-pill.galactic { --pill-bg: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 52%, #6d28d9 100%); border-color: #8b5cf6; }
   .req-pill.stellar { --pill-bg: linear-gradient(180deg, #fff08a 0%, #f0c62e 55%, #d89f00 100%); --pill-fg: #3f3200; border-color: #f1c232; }
   .req-pill.kyber { --pill-bg: linear-gradient(180deg, #c8ffd4 0%, #57ed7b 52%, #18a847 100%); --pill-fg: #062b12; border-color: #62f285; }
+  .req-pill.kyber-blue { --pill-bg: linear-gradient(180deg, #54c8ff 0%, #168ad5 54%, #075799 100%); --pill-fg: #eaf7ff; border-color: #4fc3ff; }
+  .req-pill.kyber-purple { --pill-bg: linear-gradient(180deg, #c084fc 0%, #8b5cf6 54%, #5b21b6 100%); --pill-fg: #fff; border-color: #b26cff; }
+  .req-pill.kyber-yellow { --pill-bg: linear-gradient(180deg, #fff59d 0%, #f4d33d 54%, #c69d00 100%); --pill-fg: #382d00; border-color: #ffe45e; }
+  .req-pill.scourge { --pill-bg: linear-gradient(180deg, #7f1d1d 0%, #3f0c12 56%, #170408 100%); --pill-fg: #ffe4e6; border-color: #ef4444; }
 </style>
 </head>
 <body>
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v6.0.1</h1>
-<div class="meta" id="profileMeta">Current tables through Rebirth 40</div>
+<h1>Droid Tycoon Reference v7.0.6</h1>
+<div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
 <div class="field span-3">
@@ -531,6 +640,12 @@
 </div>
 </div>
 </div>
+<div class="kyber-popover" id="kyberPopover" role="menu" aria-label="Choose Kyber ownership color" hidden>
+  <button class="kyber-choice kyber" type="button" data-variant="Kyber" role="menuitemradio" aria-label="Kyber Green" title="Kyber Green"></button>
+  <button class="kyber-choice kyber-blue" type="button" data-variant="Kyber Blue" role="menuitemradio" aria-label="Kyber Blue" title="Kyber Blue"></button>
+  <button class="kyber-choice kyber-purple" type="button" data-variant="Kyber Purple" role="menuitemradio" aria-label="Kyber Purple" title="Kyber Purple"></button>
+  <button class="kyber-choice kyber-yellow" type="button" data-variant="Kyber Yellow" role="menuitemradio" aria-label="Kyber Yellow" title="Kyber Yellow"></button>
+</div>
 <!-- DATABASE SECTION: edit only this block when requirements change -->
 <script id="droid-db" type="application/json">{
   "varianceOrder": [
@@ -541,7 +656,11 @@
     "Beskar",
     "Galactic",
     "Stellar",
-    "Kyber"
+    "Kyber",
+    "Kyber Blue",
+    "Kyber Purple",
+    "Kyber Yellow",
+    "Scourge"
   ],
   "cycles": {
     "1": [
@@ -794,6 +913,10 @@
           [
             8,
             "G"
+          ],
+          [
+            48,
+            "KP"
           ]
         ]
       },
@@ -820,6 +943,10 @@
           [
             9,
             "G"
+          ],
+          [
+            49,
+            "KY"
           ]
         ]
       },
@@ -831,6 +958,10 @@
           [
             10,
             "R"
+          ],
+          [
+            45,
+            "KP"
           ]
         ]
       },
@@ -842,6 +973,10 @@
           [
             10,
             "G"
+          ],
+          [
+            47,
+            "KP"
           ]
         ]
       },
@@ -1241,6 +1376,10 @@
           [
             26,
             "R"
+          ],
+          [
+            50,
+            "KY"
           ]
         ]
       },
@@ -1286,6 +1425,10 @@
           [
             27,
             "R"
+          ],
+          [
+            47,
+            "KP"
           ]
         ]
       },
@@ -1297,6 +1440,14 @@
           [
             31,
             "ST"
+          ],
+          [
+            41,
+            "GA"
+          ],
+          [
+            48,
+            "KY"
           ]
         ]
       },
@@ -1332,6 +1483,262 @@
             "K"
           ]
         ]
+      },
+      {
+        "key": "skm-mr",
+        "name": "SKM-MR",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "tda",
+        "name": "TDA",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "hv-ee",
+        "name": "HV-EE",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            42,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "plnk",
+        "name": "PLNK",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "lng-shot",
+        "name": "LNG-Shot",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "arm-core",
+        "name": "ARM-CORE",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "gunrunner",
+        "name": "Gunrunner",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "ecg",
+        "name": "ECG",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            43,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "fus-3",
+        "name": "FUS-3",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            44,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "egl",
+        "name": "EGL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "lep",
+        "name": "LEP",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "srv-o",
+        "name": "SRV-O",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            45,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "b2-heavy",
+        "name": "B2 Heavy",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            45,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "ro-tor",
+        "name": "RO-TOR",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            46,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "pz",
+        "name": "PZ",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            46,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "mph",
+        "name": "MPH",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            46,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "bi-bit",
+        "name": "BI-BIT",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            47,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "strd-3",
+        "name": "STRD-3",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            48,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "opt-ar",
+        "name": "OPT-AR",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "b2-super",
+        "name": "B2 Super",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "n-ul",
+        "name": "N-UL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            50,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "jo9-4mn",
+        "name": "JO9-4MN",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            50,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "b1-battle",
+        "name": "B1 Battle",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "senate-hovercam",
+        "name": "Senate Hovercam",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
       }
     ],
     "2": [
@@ -1811,6 +2218,10 @@
           [
             17,
             "R"
+          ],
+          [
+            49,
+            "KP"
           ]
         ]
       },
@@ -1822,6 +2233,10 @@
           [
             18,
             "R"
+          ],
+          [
+            50,
+            "KY"
           ]
         ]
       },
@@ -1879,6 +2294,10 @@
           [
             21,
             "B"
+          ],
+          [
+            46,
+            "KB"
           ]
         ]
       },
@@ -1924,6 +2343,10 @@
           [
             22,
             "B"
+          ],
+          [
+            44,
+            "KB"
           ]
         ]
       },
@@ -1950,6 +2373,10 @@
           [
             25,
             "D"
+          ],
+          [
+            47,
+            "KP"
           ]
         ]
       },
@@ -1995,6 +2422,10 @@
           [
             26,
             "R"
+          ],
+          [
+            48,
+            "KY"
           ]
         ]
       },
@@ -2067,6 +2498,10 @@
           [
             27,
             "B"
+          ],
+          [
+            47,
+            "KP"
           ]
         ]
       },
@@ -2097,6 +2532,10 @@
           [
             32,
             "GA"
+          ],
+          [
+            49,
+            "KY"
           ]
         ]
       },
@@ -2108,6 +2547,10 @@
           [
             35,
             "ST"
+          ],
+          [
+            45,
+            "KP"
           ]
         ]
       },
@@ -2143,6 +2586,258 @@
             "K"
           ]
         ]
+      },
+      {
+        "key": "x-onk",
+        "name": "X-ONK",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "GA"
+          ]
+        ]
+      },
+      {
+        "key": "lng-shot",
+        "name": "LNG-Shot",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            41,
+            "ST"
+          ],
+          [
+            43,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "lom",
+        "name": "LOM",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            41,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "qik-bit",
+        "name": "QIK-BIT",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            42,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "jo9-4mn",
+        "name": "JO9-4MN",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "egl",
+        "name": "EGL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "opt-ar",
+        "name": "OPT-AR",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "bb",
+        "name": "BB",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "bi-bit",
+        "name": "BI-BIT",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "kt",
+        "name": "KT",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "low-mo",
+        "name": "LOW-MO",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            45,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "plnk",
+        "name": "PLNK",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            45,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "kl-nk",
+        "name": "KL-NK",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            46,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "ecg",
+        "name": "ECG",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            46,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "n-ul",
+        "name": "N-UL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            47,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "ax-l",
+        "name": "AX-L",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            48,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "groundmech",
+        "name": "Groundmech",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            48,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "strd-3",
+        "name": "STRD-3",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "ro-tor",
+        "name": "RO-TOR",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            50,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "mph",
+        "name": "MPH",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            50,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "a-lt",
+        "name": "A-LT",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "pz",
+        "name": "PZ",
+        "rarity": "Legendary",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "pit",
+        "name": "Pit",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "b1-battle",
+        "name": "B1 Battle",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
       }
     ],
     "3": [
@@ -2667,6 +3362,10 @@
           [
             21,
             "B"
+          ],
+          [
+            44,
+            "KB"
           ]
         ]
       },
@@ -2712,6 +3411,10 @@
           [
             21,
             "B"
+          ],
+          [
+            46,
+            "KP"
           ]
         ]
       },
@@ -2723,6 +3426,10 @@
           [
             22,
             "B"
+          ],
+          [
+            45,
+            "KP"
           ]
         ]
       },
@@ -2825,6 +3532,10 @@
           [
             26,
             "R"
+          ],
+          [
+            47,
+            "KP"
           ]
         ]
       },
@@ -2904,6 +3615,10 @@
           [
             32,
             "GA"
+          ],
+          [
+            50,
+            "KY"
           ]
         ]
       },
@@ -2915,6 +3630,10 @@
           [
             34,
             "ST"
+          ],
+          [
+            49,
+            "KP"
           ]
         ]
       },
@@ -2926,6 +3645,10 @@
           [
             35,
             "ST"
+          ],
+          [
+            50,
+            "KY"
           ]
         ]
       },
@@ -2961,6 +3684,273 @@
             "K"
           ]
         ]
+      },
+      {
+        "key": "axi-pod",
+        "name": "AXI-POD",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "GA"
+          ]
+        ]
+      },
+      {
+        "key": "sen-tri",
+        "name": "Sen-TRI",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            41,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "tda",
+        "name": "TDA",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "strd-3",
+        "name": "STRD-3",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "r6",
+        "name": "R6",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "lo",
+        "name": "LO",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "scrp-r",
+        "name": "SCRP-R",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "b1-heavy",
+        "name": "B1 Heavy",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "jo9-4mn",
+        "name": "JO9-4MN",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            43,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "srv-o",
+        "name": "SRV-O",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            44,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "mph",
+        "name": "MPH",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "fus-3",
+        "name": "FUS-3",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            45,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "egl",
+        "name": "EGL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            45,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "orb-xl",
+        "name": "ORB-XL",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            46,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "kt",
+        "name": "KT",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            46,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "riv-3t",
+        "name": "RIV-3T",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            47,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "cyclens",
+        "name": "Cyclens",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            47,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "mo-tro",
+        "name": "MO-TRO",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            48,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "plnk",
+        "name": "PLNK",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            48,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "pz",
+        "name": "PZ",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            48,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "low-mo",
+        "name": "LOW-MO",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "ecg",
+        "name": "ECG",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            49,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "hv-ee",
+        "name": "HV-EE",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            50,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "cb",
+        "name": "CB",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "a-lt",
+        "name": "A-LT",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
       }
     ],
     "4": [
@@ -3271,6 +4261,10 @@
           [
             16,
             "R"
+          ],
+          [
+            42,
+            "K"
           ]
         ]
       },
@@ -3493,6 +4487,10 @@
           [
             34,
             "ST"
+          ],
+          [
+            46,
+            "KP"
           ]
         ]
       },
@@ -3504,6 +4502,10 @@
           [
             21,
             "B"
+          ],
+          [
+            49,
+            "KY"
           ]
         ]
       },
@@ -3534,6 +4536,10 @@
           [
             34,
             "ST"
+          ],
+          [
+            50,
+            "KY"
           ]
         ]
       },
@@ -3636,6 +4642,10 @@
           [
             35,
             "ST"
+          ],
+          [
+            50,
+            "KY"
           ]
         ]
       },
@@ -3711,6 +4721,10 @@
           [
             32,
             "GA"
+          ],
+          [
+            48,
+            "KP"
           ]
         ]
       },
@@ -3722,6 +4736,10 @@
           [
             32,
             "GA"
+          ],
+          [
+            46,
+            "KB"
           ]
         ]
       },
@@ -3779,6 +4797,280 @@
             "K"
           ]
         ]
+      },
+      {
+        "key": "lug-g",
+        "name": "LUG-G",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "GA"
+          ]
+        ]
+      },
+      {
+        "key": "pz",
+        "name": "PZ",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            41,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "lng-shot",
+        "name": "LNG-Shot",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            41,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "orb-xl",
+        "name": "ORB-XL",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            42,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "orb-walker",
+        "name": "ORB-Walker",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "tor-q",
+        "name": "TOR-Q",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            43,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "ric",
+        "name": "RIC",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            43,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "plnk",
+        "name": "PLNK",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            43,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "scrp-r",
+        "name": "SCRP-R",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "ecg",
+        "name": "ECG",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "lo",
+        "name": "LO",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "axi-pod",
+        "name": "AXI-POD",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            45,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "bb",
+        "name": "BB",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            45,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "jo9-4mn",
+        "name": "JO9-4MN",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            45,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "mo-tro",
+        "name": "MO-TRO",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            46,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "x-onk",
+        "name": "X-ONK",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            47,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "egl",
+        "name": "EGL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            47,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "mph",
+        "name": "MPH",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            47,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "bi-bit",
+        "name": "BI-BIT",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            48,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "kt",
+        "name": "KT",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            48,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "srv-o",
+        "name": "SRV-O",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "tda",
+        "name": "TDA",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "skm-mr",
+        "name": "SKM-MR",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            50,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "cb",
+        "name": "CB",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "gonk",
+        "name": "Gonk",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "a-lt",
+        "name": "A-LT",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
       }
     ],
     "5": [
@@ -3984,6 +5276,10 @@
           [
             22,
             "B"
+          ],
+          [
+            45,
+            "KP"
           ]
         ]
       },
@@ -4089,6 +5385,10 @@
           [
             31,
             "ST"
+          ],
+          [
+            48,
+            "KY"
           ]
         ]
       },
@@ -4391,6 +5691,10 @@
           [
             22,
             "B"
+          ],
+          [
+            45,
+            "KB"
           ]
         ]
       },
@@ -4417,6 +5721,10 @@
           [
             24,
             "B"
+          ],
+          [
+            48,
+            "KP"
           ]
         ]
       },
@@ -4519,6 +5827,10 @@
           [
             31,
             "B"
+          ],
+          [
+            50,
+            "KY"
           ]
         ]
       },
@@ -4583,6 +5895,10 @@
           [
             32,
             "B"
+          ],
+          [
+            47,
+            "KP"
           ]
         ]
       },
@@ -4594,6 +5910,10 @@
           [
             34,
             "ST"
+          ],
+          [
+            49,
+            "KP"
           ]
         ]
       },
@@ -4618,6 +5938,280 @@
             "K"
           ]
         ]
+      },
+      {
+        "key": "ro-tor",
+        "name": "RO-TOR",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            41,
+            "GA"
+          ]
+        ]
+      },
+      {
+        "key": "opti-pod",
+        "name": "Opti-POD",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            41,
+            "ST"
+          ],
+          [
+            46,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "ecg",
+        "name": "ECG",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "n-ul",
+        "name": "N-UL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "kt",
+        "name": "KT",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "mph",
+        "name": "MPH",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "low-mo",
+        "name": "LOW-MO",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            43,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "orb-walker",
+        "name": "ORB-Walker",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "kx",
+        "name": "KX",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            43,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "lug-g",
+        "name": "LUG-G",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            44,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "pz",
+        "name": "PZ",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "b1-heavy",
+        "name": "B1 Heavy",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "scrp-r",
+        "name": "SCRP-R",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            45,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "qik-bit",
+        "name": "QIK-BIT",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            46,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "lom",
+        "name": "LOM",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            46,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "arm-core",
+        "name": "ARM-CORE",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            47,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "jo9-4mn",
+        "name": "JO9-4MN",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            47,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "axi-pod",
+        "name": "AXI-POD",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            48,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "orb-xl",
+        "name": "ORB-XL",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "plnk",
+        "name": "PLNK",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            49,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "tor-q",
+        "name": "TOR-Q",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            50,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "egl",
+        "name": "EGL",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            50,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "pit",
+        "name": "Pit",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "a-lt",
+        "name": "A-LT",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "arg",
+        "name": "ARG",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "cb",
+        "name": "CB",
+        "rarity": "Common",
+        "supportOnly": true,
+        "requirements": []
       }
     ],
     "6": [
@@ -5043,6 +6637,10 @@
           [
             34,
             "ST"
+          ],
+          [
+            42,
+            "K"
           ]
         ]
       },
@@ -5280,6 +6878,10 @@
           [
             25,
             "D"
+          ],
+          [
+            47,
+            "KP"
           ]
         ]
       },
@@ -5380,16 +6982,488 @@
             "K"
           ]
         ]
+      },
+      {
+        "key": "mo-tro",
+        "name": "MO-TRO",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            41,
+            "GA"
+          ]
+        ]
+      },
+      {
+        "key": "bb",
+        "name": "BB",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            41,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "b1-heavy",
+        "name": "B1 Heavy",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            41,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "ax-l",
+        "name": "AX-L",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            42,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "tda",
+        "name": "TDA",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            42,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "riv-3t",
+        "name": "RIV-3T",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            43,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "sen-tri",
+        "name": "Sen-TRI",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "opti-pod",
+        "name": "Opti-POD",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            43,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "opt-ar",
+        "name": "OPT-AR",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "ric-1200",
+        "name": "RIC-1200",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "util-tec",
+        "name": "Util-TEC",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            44,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "skm-mr",
+        "name": "SKM-MR",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            45,
+            "ST"
+          ]
+        ]
+      },
+      {
+        "key": "r6",
+        "name": "R6",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            45,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "kx",
+        "name": "KX",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            45,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "tor-q",
+        "name": "TOR-Q",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            46,
+            "K"
+          ]
+        ]
+      },
+      {
+        "key": "ric",
+        "name": "RIC",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            46,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "orb-walker",
+        "name": "ORB-Walker",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            46,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "hv-ee",
+        "name": "HV-EE",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            47,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "lng-shot",
+        "name": "LNG-Shot",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            47,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "arm-core",
+        "name": "ARM-CORE",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            48,
+            "KB"
+          ]
+        ]
+      },
+      {
+        "key": "lep",
+        "name": "LEP",
+        "rarity": "Mythic",
+        "requirements": [
+          [
+            48,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "lo",
+        "name": "LO",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            48,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "qik-bit",
+        "name": "QIK-BIT",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "gunrunner",
+        "name": "Gunrunner",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            49,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "b2-heavy",
+        "name": "B2 Heavy",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            49,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "fus-3",
+        "name": "FUS-3",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            50,
+            "KP"
+          ]
+        ]
+      },
+      {
+        "key": "lom",
+        "name": "LOM",
+        "rarity": "Epic",
+        "requirements": [
+          [
+            50,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "opti-strk",
+        "name": "Opti-STRK",
+        "rarity": "Legendary",
+        "requirements": [
+          [
+            50,
+            "KY"
+          ]
+        ]
+      },
+      {
+        "key": "a-lt",
+        "name": "A-LT",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "arg",
+        "name": "ARG",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
+      },
+      {
+        "key": "b-u4d",
+        "name": "B-U4D",
+        "rarity": "Rare",
+        "supportOnly": true,
+        "requirements": []
       }
+    ]
+  },
+  "fusionRecipes": {
+    "ION Probe": [
+      "Mouse",
+      "Mouse",
+      "ID10"
+    ],
+    "Quad Sentry": [
+      "R5",
+      "R5",
+      "ID10"
+    ],
+    "LFT-3R": [
+      "Gonk",
+      "Imperial Probe",
+      "Imperial Probe"
+    ],
+    "WHL-EX": [
+      "Mouse",
+      "Mouse",
+      "ARG"
+    ],
+    "ZRO-TEC": [
+      "ID10",
+      "ID10",
+      "2BB"
+    ],
+    "BTL-R": [
+      "B1 Battle",
+      "R9",
+      "BDX Explorer"
+    ],
+    "BI-BIT": [
+      "EGL",
+      "R9",
+      "R9"
+    ],
+    "STRD-3": [
+      "MPH",
+      "Senate Hovercam",
+      "Senate Hovercam"
+    ],
+    "N-UL": [
+      "B1 Heavy",
+      "Gunrunner",
+      "BB"
+    ],
+    "SCRP-R": [
+      "Gonk",
+      "Groundmech",
+      "R6"
+    ],
+    "ARM-CORE": [
+      "ARG",
+      "ARG",
+      "B2 Heavy"
+    ],
+    "OPT-AR": [
+      "R2",
+      "R2",
+      "B2 Super"
+    ],
+    "HV-EE": [
+      "JO9-4MN",
+      "BB9",
+      "BB9"
+    ],
+    "TOR-Q": [
+      "B2-RP",
+      "KT",
+      "KT"
+    ],
+    "RO-TOR": [
+      "BB9",
+      "Pit",
+      "B1 Battle"
+    ],
+    "FUS-3": [
+      "R7",
+      "B-U4D",
+      "B-U4D"
+    ],
+    "ORB-XL": [
+      "CB",
+      "Gunrunner",
+      "B2-RP"
+    ],
+    "QIK-BIT": [
+      "Groundmech",
+      "Groundmech",
+      "BB9"
+    ],
+    "AX-L": [
+      "IG",
+      "IG",
+      "MPH"
+    ],
+    "MO-TRO": [
+      "ECG",
+      "A-LT",
+      "A-LT"
+    ],
+    "KL-NK": [
+      "RIC",
+      "PZ",
+      "PZ"
+    ],
+    "SKM-MR": [
+      "Snow Mouse",
+      "A-LT",
+      "A-LT"
+    ],
+    "RIV-3T": [
+      "KX",
+      "IG",
+      "RIC"
+    ],
+    "LUG-G": [
+      "Loadlifter",
+      "ID10",
+      "R5"
+    ],
+    "X-ONK": [
+      "KX",
+      "KX",
+      "Gonk"
+    ],
+    "SRV-O": [
+      "RIC-1200",
+      "B1 Heavy",
+      "B1 Heavy"
+    ],
+    "AXI-POD": [
+      "RIC",
+      "BDX Explorer",
+      "R7"
+    ],
+    "LOW-MO": [
+      "A-LT",
+      "A-LT",
+      "Loadlifter"
     ]
   }
 }
 </script>
 <script>
 const DB = JSON.parse(document.getElementById('droid-db').textContent);
+const MAX_REBIRTH = Math.max(0, ...Object.values(DB.cycles || {}).flatMap((rows) => rows.flatMap((row) => row.requirements.map(([rb]) => rb))));
 const VARIANT_ORDER = DB.varianceOrder || ['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar','Kyber'];
 const VARIANT_RANK = Object.fromEntries(VARIANT_ORDER.map((v, i) => [v, i]));
-const VARIANT_CODE = {Default:'D', Gold:'G', Diamond:'DI', Rainbow:'R', Beskar:'B', Galactic:'GA', Stellar:'ST', Kyber:'K'};
+const VARIANT_CODE = {Default:'D', Gold:'G', Diamond:'DI', Rainbow:'R', Beskar:'B', Galactic:'GA', Stellar:'ST', Kyber:'K', 'Kyber Blue':'KB', 'Kyber Purple':'KP', 'Kyber Yellow':'KY', Scourge:'S'};
 const CODE_TO_VARIANT = Object.fromEntries(Object.entries(VARIANT_CODE).map(([k, v]) => [v, k]));
 
 function validateDB() {
@@ -5397,7 +7471,7 @@ function validateDB() {
   const problems = [];
   for (const [cycle, rows] of Object.entries(DB.cycles || {})) {
     for (const row of rows) {
-      if (!row || typeof row.name !== 'string' || !Array.isArray(row.requirements) || !row.requirements.length) {
+      if (!row || typeof row.name !== 'string' || !Array.isArray(row.requirements) || (!row.requirements.length && !row.supportOnly)) {
         problems.push(`Cycle ${cycle}: malformed row`);
         continue;
       }
@@ -5417,7 +7491,9 @@ function validateDB() {
 }
 const __dbIssues = validateDB();
 const RARITY_CLASS = {Common:'rarity-common', Rare:'rarity-rare', Epic:'rarity-epic', Legendary:'rarity-legendary', Mythic:'rarity-mythic'};
-const STORAGE = 'droid_tycoon_edge_reference_state_v9';
+const RARITY_LABEL = {Common:'COMM', Rare:'RARE', Epic:'EPIC', Legendary:'LGND', Mythic:'MYTH'};
+const STORAGE = 'droid_tycoon_edge_reference_state_v10';
+const LEGACY_STORAGE = 'droid_tycoon_edge_reference_state_v9';
 
 const els = {
   shell: document.getElementById('shell'),
@@ -5447,6 +7523,7 @@ const els = {
   highestPossibleRb: document.getElementById('highestPossibleRb'),
   nextDroidsHead: document.getElementById('nextDroidsHead'),
   nextDroidsList: document.getElementById('nextDroidsList'),
+  kyberPopover: document.getElementById('kyberPopover'),
 };
 
 const DEFAULT_PROFILE_ID = 'default';
@@ -5505,7 +7582,11 @@ function normalizeProfileStore(raw) {
 }
 
 function readStore() {
-  try { return normalizeProfileStore(JSON.parse(localStorage.getItem(STORAGE) || '{}')); }
+  try {
+    const saved = localStorage.getItem(STORAGE);
+    const legacy = localStorage.getItem(LEGACY_STORAGE);
+    return normalizeProfileStore(JSON.parse(saved || legacy || '{}'));
+  }
   catch (e) { console.warn('Unable to read saved state.', e); return normalizeProfileStore({}); }
 }
 
@@ -5516,6 +7597,7 @@ function writeStore(nextStore) {
 }
 
 let store = readStore();
+if (!localStorage.getItem(STORAGE)) localStorage.setItem(STORAGE, JSON.stringify(store));
 let activeProfileId = store.activeProfileId;
 let state = store.profiles[activeProfileId].state;
 
@@ -5539,12 +7621,12 @@ function saveState() { mergeAndSaveActiveProfile(); }
 
 function profileName(id) { return store.profiles[id]?.name || 'Profile'; }
 function updateProfileHeader() {
-  if (els.profileMeta) els.profileMeta.textContent = `Current tables through Rebirth 40 · Profile: ${profileName(activeProfileId)}`;
+  if (els.profileMeta) els.profileMeta.textContent = `Current tables through Rebirth ${MAX_REBIRTH} · Profile: ${profileName(activeProfileId)}`;
 }
 function applyUiFromState() {
   els.cycleSel.value = state.uiCycle || '1';
   els.currentSel.value = state.uiCurrent || '0';
-  els.targetSel.value = state.uiTarget || '40';
+  els.targetSel.value = state.uiTarget || String(MAX_REBIRTH);
   els.sortSel.value = state.uiSort || 'first';
   els.searchBox.value = state.uiSearch || '';
   els.modeSel.value = state.uiMode || 'planning';
@@ -5706,13 +7788,16 @@ function clearAllProgress() {
   }
   if (changed) saveState();
 }
-function ownershipStateForRow(row, cycle, targetRebirth) {
-  const need = canonicalNeed(row, targetRebirth);
-  const needRank = VARIANT_RANK[need] ?? 0;
+function satisfiesRequirement(ownedVariant, neededVariant) {
+  if (!ownedVariant || !neededVariant) return false;
+  if (ownedVariant === 'Scourge') return !['Kyber Blue', 'Kyber Purple', 'Kyber Yellow'].includes(neededVariant);
+  if (neededVariant === 'Scourge') return ownedVariant === 'Scourge';
+  return (VARIANT_RANK[ownedVariant] ?? -1) >= (VARIANT_RANK[neededVariant] ?? 0);
+}
+function ownershipStateForNeed(row, cycle, need) {
   const ownedVariant = getOwnedVariant(cycle, row.key);
   if (ownedVariant) {
-    const ownedRank = VARIANT_RANK[ownedVariant] ?? -1;
-    return { ownedVariant, own: ownedRank >= needRank ? 2 : 1 };
+    return { ownedVariant, own: satisfiesRequirement(ownedVariant, need) ? 2 : 1 };
   }
   const legacyOwn = Number(state[stateKey(cycle, row.key)] || 0);
   return { ownedVariant: '', own: legacyOwn === 2 ? 2 : legacyOwn === 1 ? 1 : 0 };
@@ -5722,8 +7807,8 @@ function buildSelect(el, max) {
   for (let i = 0; i <= max; i++) options.push(`<option value="${i}">${i}</option>`);
   el.innerHTML = options.join('');
 }
-buildSelect(els.currentSel, 40);
-buildSelect(els.targetSel, 40);
+buildSelect(els.currentSel, MAX_REBIRTH);
+buildSelect(els.targetSel, MAX_REBIRTH);
 migrateLegacyOwnedVariants();
 
 function canonicalNeed(row, target) {
@@ -5733,7 +7818,7 @@ function canonicalNeed(row, target) {
     const variance = CODE_TO_VARIANT[code] || 'Default';
     if (!best || VARIANT_RANK[variance] > VARIANT_RANK[best]) best = variance;
   }
-  return best || 'Default';
+  return best;
 }
 
 function throughValue(row, target) {
@@ -5742,12 +7827,16 @@ function throughValue(row, target) {
   return last;
 }
 
-function firstRequired(row) { return row.requirements[0]?.[0] || 1; }
-function rarityChip(cls, text) { return `<span class="chip ${cls}">${text}</span>`; }
+function firstRequired(row) { return row.requirements[0]?.[0] ?? null; }
+function rarityChip(cls, text, fullName = '') {
+  const detail = fullName ? ` title="${fullName} rarity" aria-label="${fullName} rarity"` : '';
+  return `<span class="chip ${cls}"${detail}>${text}</span>`;
+}
 function needText(cls, text) { return `<span class="need-text ${cls}">${text}</span>`; }
 function reqPillClass(variant) {
-  return String(variant || 'Default').toLowerCase();
+  return String(variant || 'Default').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
+function variantDisplayLabel(variant) { return variant === 'Kyber' ? 'Kyber Green' : variant; }
 function groupedRequirements(row) {
   const grouped = Object.fromEntries(VARIANT_ORDER.map((variant) => [variant, []]));
   for (const [rb, code] of row.requirements) {
@@ -5770,22 +7859,115 @@ function reqPill(variant, label, covered, active, blank = false, selected = fals
 }
 function reqPillStrip(row, cycle) {
   const selected = getOwnedVariant(cycle, row.key);
-  const selectedRank = selected ? (VARIANT_RANK[selected] ?? -1) : -1;
   const grouped = groupedRequirements(row);
-  const pills = VARIANT_ORDER.map((variant) => {
+  const baseVariants = ['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar'];
+  const standardPill = (variant) => {
     const values = grouped[variant] || [];
     const labelValue = values.length ? String(Math.max(...values)) : '';
     const repeated = values.length > 1;
     const label = repeated ? `${labelValue}*` : labelValue;
-    const covered = selectedRank >= 0 && (VARIANT_RANK[variant] ?? 99) <= selectedRank;
+    const covered = !!selected && satisfiesRequirement(selected, variant);
     const active = selected === variant;
     const sortedValues = [...values].sort((a, b) => a - b);
     const tooltip = repeated
-      ? `${variant} required at RB ${sortedValues.join(', ')}`
-      : (values.length ? `${variant} required at RB ${labelValue}` : '');
+      ? `${variantDisplayLabel(variant)} required at RB ${sortedValues.join(', ')}`
+      : (values.length ? `${variantDisplayLabel(variant)} required at RB ${labelValue}` : '');
     return reqPill(variant, label, covered, active, !labelValue, active, tooltip);
-  }).join('');
+  };
+  const kyberVariants = ['Kyber','Kyber Blue','Kyber Purple','Kyber Yellow'];
+  const kyberRequirements = kyberVariants.flatMap((variant) => (grouped[variant] || []).map((rb) => ({variant, rb})));
+  const requiredKyber = hardestVariant(...kyberRequirements.map((req) => req.variant));
+  const selectedKyber = kyberVariants.includes(selected) ? selected : '';
+  const displayKyber = selectedKyber || requiredKyber || 'Kyber';
+  const kyberRbs = kyberRequirements.map((req) => req.rb);
+  const kyberLabelValue = kyberRbs.length ? String(Math.max(...kyberRbs)) : '';
+  const kyberLabel = kyberRbs.length > 1 ? `${kyberLabelValue}*` : kyberLabelValue;
+  const kyberClasses = ['req-pill', reqPillClass(displayKyber)];
+  if (requiredKyber && selected && satisfiesRequirement(selected, requiredKyber)) kyberClasses.push('covered');
+  if (selectedKyber) kyberClasses.push('active', 'selected');
+  if (!kyberLabel) kyberClasses.push('blank');
+  const kyberRequirementText = kyberRequirements.length
+    ? kyberRequirements.map((req) => `${variantDisplayLabel(req.variant)} at RB ${req.rb}`).join(', ')
+    : 'No direct Kyber requirement';
+  const kyberSelectionText = selectedKyber ? ` Selected ${variantDisplayLabel(selectedKyber)}.` : '';
+  kyberClasses.push('kyber-toggle');
+  const kyberPicker = `<button class="${kyberClasses.join(' ')}" type="button" aria-label="Choose Kyber ownership color for ${row.name}" aria-haspopup="menu" aria-expanded="false" title="${kyberRequirementText}${kyberSelectionText}">${kyberLabel}</button>`;
+  const pills = baseVariants.map(standardPill).join('') + kyberPicker + standardPill('Scourge');
   return `<div class="req-pills">${pills}</div>`;
+}
+
+function normalizedDroidName(name) {
+  return String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+function hardestVariant(...variants) {
+  return variants.filter(Boolean).reduce((best, variant) => {
+    if (!best) return variant;
+    return (VARIANT_RANK[variant] ?? -1) > (VARIANT_RANK[best] ?? -1) ? variant : best;
+  }, null);
+}
+function fusionRecipeFor(row) {
+  if (!row) return null;
+  const exact = DB.fusionRecipes?.[row.name];
+  if (exact) return exact;
+  const wanted = normalizedDroidName(row.name);
+  const match = Object.entries(DB.fusionRecipes || {}).find(([name]) => normalizedDroidName(name) === wanted);
+  return match ? match[1] : null;
+}
+function fusionKeepsForIngredient(cycle, ingredientName, currentRb, targetRb) {
+  const ingredientKey = normalizedDroidName(ingredientName);
+  const keeps = [];
+  for (const resultRow of DB.cycles[String(cycle)] || []) {
+    const recipe = fusionRecipeFor(resultRow);
+    if (!recipe) continue;
+    const quantity = recipe.filter((name) => normalizedDroidName(name) === ingredientKey).length;
+    if (!quantity) continue;
+    const ownedResult = getOwnedVariant(cycle, resultRow.key);
+    for (const [rb, code] of resultRow.requirements) {
+      if (rb <= currentRb || rb > targetRb) continue;
+      const variant = CODE_TO_VARIANT[code] || 'Default';
+      if (ownedResult && satisfiesRequirement(ownedResult, variant)) continue;
+      keeps.push({ result: resultRow.name, resultKey: resultRow.key, rb, variant, quantity });
+    }
+  }
+  return keeps.sort((a, b) => a.rb - b.rb || a.result.localeCompare(b.result));
+}
+function fusionKeepParts(keeps) {
+  if (!keeps.length) return '';
+  return keeps.map((keep) => `KEEP${keep.quantity > 1 ? ` ×${keep.quantity}` : ''} → ${keep.result} · RB${keep.rb}`);
+}
+function fusionKeepBadge(row) {
+  const keeps = row.fusionKeeps || [];
+  if (!keeps.length) return '';
+  const parts = fusionKeepParts(keeps);
+  const earliest = keeps[0];
+  const badgeVariant = hardestVariant(...keeps.map((keep) => keep.variant)) || 'Default';
+  const details = parts.join(' | ');
+  const aria = `Needed for fusion. ${details}. Click to jump to ${earliest.result} at RB ${earliest.rb}.`;
+  return `<button class="req-pill fusion-jump-badge ${reqPillClass(badgeVariant)}" type="button" data-target-key="${earliest.resultKey}" data-target-name="${earliest.result}" title="${details}" aria-label="${aria}">F</button>`;
+}
+function fusionRecipeNote(row, cycle) {
+  const recipe = fusionRecipeFor(row);
+  if (!recipe) return '';
+  const counts = new Map();
+  for (const name of recipe) counts.set(name, (counts.get(name) || 0) + 1);
+  const neededVariant = row.need || 'Default';
+  const ingredients = [...counts.entries()].map(([name, qty]) => {
+    const ingredientRow = (DB.cycles[String(cycle)] || []).find((candidate) => normalizedDroidName(candidate.name) === normalizedDroidName(name));
+    const ownedVariant = ingredientRow ? getOwnedVariant(cycle, ingredientRow.key) : '';
+    const status = !ownedVariant ? 'missing' : (satisfiesRequirement(ownedVariant, neededVariant) ? 'ready' : 'lower');
+    const statusText = status === 'ready' ? 'Ready' : (status === 'lower' ? 'Owned at a lower variance' : 'Still needed');
+    const ownedText = ownedVariant ? variantDisplayLabel(ownedVariant) : 'Not marked owned';
+    const quantityText = qty > 1 ? ` Recipe requires ${qty}; owned quantity is not tracked.` : '';
+    const tooltip = `${statusText}. Owned: ${ownedText}. Needed: ${variantDisplayLabel(neededVariant)}.${quantityText}`;
+    const label = qty > 1 ? `${qty}× ${name}` : name;
+    const keyAttr = ingredientRow ? ` data-ingredient-key="${ingredientRow.key}" data-cycle="${cycle}"` : '';
+    return `<button class="fusion-ingredient ${status}${qty > 1 ? ' quantity-unknown' : ''}" type="button"${keyAttr} title="${tooltip}" aria-label="${label}. ${tooltip} Click to jump to this droid.">${label}</button>`;
+  });
+  return `<span class="fusion-note recipe">FUSION · ${ingredients.join('<span class="fusion-separator">+</span>')}</span>`;
+}
+function fusionNotes(row, cycle) {
+  const notes = [fusionRecipeNote(row, cycle)].filter(Boolean);
+  return notes.length ? `<div class="fusion-notes">${notes.join('')}</div>` : '';
 }
 
 function cmp(a, b, mode) {
@@ -5819,9 +8001,10 @@ function renderCard(row, cycle) {
     row.own === 2 ? 'full-owned' : '',
     row.own === 1 ? 'lower-owned' : '',
   ].filter(Boolean).join(' ');
-  const needCls = `need-${row.need.toLowerCase()}`;
-  const needLabel = needText(needCls, row.need.toUpperCase());
-  const rarity = rarityChip(RARITY_CLASS[row.rarity] || 'rarity-common', row.rarity.toUpperCase());
+  const needCls = `need-${reqPillClass(row.need)}`;
+  const needLabel = needText(needCls, variantDisplayLabel(row.need).toUpperCase());
+  const fusionBadge = fusionKeepBadge(row);
+  const rarity = rarityChip(RARITY_CLASS[row.rarity] || 'rarity-common', RARITY_LABEL[row.rarity] || row.rarity.toUpperCase(), row.rarity);
   const pills = reqPillStrip(row, cycle);
 
   return `
@@ -5831,9 +8014,10 @@ function renderCard(row, cycle) {
             <div class="state-ind ${statusCls}" aria-hidden="true"></div>
             <div class="name">${row.name}</div>
           </div>
-          <div class="compact-mid">${needLabel}${rarity}</div>
+          <div class="compact-mid">${fusionBadge}${needLabel}${rarity}</div>
           <div class="compact-right">${pills}</div>
         </div>
+        ${fusionNotes(row, cycle)}
       </div>`;
 }
 
@@ -5845,9 +8029,9 @@ function renderSellableCard(row, cycle) {
     row.own === 2 ? 'full-owned' : '',
     row.own === 1 ? 'lower-owned' : '',
   ].filter(Boolean).join(' ');
-  const needCls = `need-${row.need.toLowerCase()}`;
-  const needLabel = needText(needCls, row.need.toUpperCase());
-  const rarity = rarityChip(RARITY_CLASS[row.rarity] || 'rarity-common', row.rarity.toUpperCase());
+  const needCls = `need-${reqPillClass(row.need)}`;
+  const needLabel = needText(needCls, variantDisplayLabel(row.need).toUpperCase());
+  const rarity = rarityChip(RARITY_CLASS[row.rarity] || 'rarity-common', RARITY_LABEL[row.rarity] || row.rarity.toUpperCase(), row.rarity);
   const stateDot = `<div class="state-ind ${statusCls}" aria-hidden="true"></div>`;
   const pills = reqPillStrip(row, cycle);
 
@@ -5884,7 +8068,7 @@ function highestPossibleRebirth(cycle, currentRb, targetRb) {
     if (!reqs.length) break;
     const canMeet = reqs.every(({row, variant}) => {
       const owned = getOwnedVariant(cycle, row.key);
-      return owned && (VARIANT_RANK[owned] ?? -1) >= (VARIANT_RANK[variant] ?? 0);
+      return owned && satisfiesRequirement(owned, variant);
     });
     if (!canMeet) break;
     highest = rb;
@@ -5913,19 +8097,20 @@ function renderHighestPossible(cycle, currentRb, targetRb) {
 
   els.nextDroidsList.innerHTML = reqs.slice(0, 3).map(({row, variant}) => {
     const owned = getOwnedVariant(cycle, row.key);
-    const satisfied = !!owned && (VARIANT_RANK[owned] ?? -1) >= (VARIANT_RANK[variant] ?? 0);
+    const satisfied = !!owned && satisfiesRequirement(owned, variant);
     const check = satisfied ? '✓' : '';
     const checkCls = satisfied ? 'next-req-check' : 'next-req-check empty-check';
     const pillCls = `next-req-pill ${reqPillClass(variant)}`;
     return `<div class="next-req">
       <span class="${checkCls}" aria-hidden="true">${check}</span>
       <span class="next-req-name">${row.name}</span>
-      <span class="${pillCls}">${variant.toUpperCase()}</span>
+      <span class="${pillCls}">${variantDisplayLabel(variant).toUpperCase()}</span>
     </div>`;
   }).join('');
 }
 
 function render() {
+  closeKyberPopover();
   const cycle = els.cycleSel.value;
   const data = DB.cycles[cycle] || [];
   const currentRebirth = Number(els.currentSel.value);
@@ -5946,31 +8131,40 @@ function render() {
   let ownedCount = 0;
 
   for (const row of data) {
-    const { own } = ownershipStateForRow(row, cycle, targetRebirth);
-    const need = canonicalNeed(row, targetRebirth);
-    const needRank = VARIANT_RANK[need];
-    const through = throughValue(row, targetRebirth);
-    const first = firstRequired(row);
+    const fusionKeeps = fusionKeepsForIngredient(cycle, row.name, currentRebirth, targetRebirth);
+    const directNeed = canonicalNeed(row, targetRebirth);
+    const fusionNeed = hardestVariant(...fusionKeeps.map((keep) => keep.variant));
+    const need = hardestVariant(directNeed, fusionNeed) || 'Default';
+    const { own } = ownershipStateForNeed(row, cycle, need);
+    const needRank = VARIANT_RANK[need] ?? 0;
+    const directThrough = throughValue(row, targetRebirth);
+    const fusionThrough = fusionKeeps.length ? Math.max(...fusionKeeps.map((keep) => keep.rb)) : null;
+    const through = Math.max(...[directThrough, fusionThrough].filter((value) => value !== null));
+    const firstValues = [firstRequired(row), ...fusionKeeps.map((keep) => keep.rb)].filter((value) => value !== null);
+    const first = firstValues.length ? Math.min(...firstValues) : 0;
     const last = through;
-    const sellable = own > 0 && through !== null && through <= currentRebirth;
-    const matches = !q || row.name.toLowerCase().includes(q) || row.rarity.toLowerCase().includes(q) || need.toLowerCase().includes(q);
+    const sellable = own > 0 && !fusionKeeps.length && (directThrough === null ? !!row.supportOnly : directThrough <= currentRebirth);
+    const fusionSearch = fusionKeeps.map((keep) => keep.result).join(' ').toLowerCase();
+    const matches = !q || row.name.toLowerCase().includes(q) || row.rarity.toLowerCase().includes(q) || need.toLowerCase().includes(q) || fusionSearch.includes(q);
+    const relevant = !row.supportOnly || fusionKeeps.length > 0;
     let modePass = true;
     if (viewMode === 'planning') {
-      modePass = through !== null && through > currentRebirth;
+      modePass = Number.isFinite(through) && through > currentRebirth;
     } else if (viewMode === 'needed') {
-      modePass = through !== null && through > currentRebirth && own !== 2;
+      modePass = Number.isFinite(through) && through > currentRebirth && own !== 2;
     }
-    const show = matches && modePass;
+    const forced = row.key === forcedJumpKey;
+    const show = forced || (relevant && matches && modePass);
 
     if (show) {
-      rows.push({...row, own, need, needRank, through, first, last});
+      rows.push({...row, own, need, needRank, through, first, last, fusionKeeps});
       allCount += 1;
       ownedCount += own > 0 ? 1 : 0;
       unownedCount += own === 0 ? 1 : 0;
       incompleteCount += own === 1 ? 1 : 0;
       completeCount += own === 2 ? 1 : 0;
     }
-    if (sellable && matches) sellableRows.push({...row, own, need, needRank, through, first, last});
+    if (sellable && matches) sellableRows.push({...row, own, need, needRank, through: directThrough ?? 0, first, last});
   }
 
   rows.sort((a, b) => cmp(a, b, sortMode));
@@ -5987,7 +8181,99 @@ function render() {
   els.sellableEmpty.style.display = sellableRows.length ? 'none' : 'block';
 }
 
+let activeKyberTrigger = null;
+let forcedJumpKey = '';
+function closeKyberPopover(restoreFocus = false) {
+  if (!els.kyberPopover) return;
+  const trigger = activeKyberTrigger;
+  if (trigger?.isConnected) trigger.setAttribute('aria-expanded', 'false');
+  els.kyberPopover.hidden = true;
+  delete els.kyberPopover.dataset.cycle;
+  delete els.kyberPopover.dataset.key;
+  activeKyberTrigger = null;
+  if (restoreFocus && trigger?.isConnected) trigger.focus({preventScroll:true});
+}
+function openKyberPopover(trigger) {
+  if (!els.kyberPopover || !trigger) return;
+  if (activeKyberTrigger === trigger && !els.kyberPopover.hidden) {
+    closeKyberPopover(true);
+    return;
+  }
+  closeKyberPopover();
+  const card = trigger.closest('[data-cycle][data-key]');
+  if (!card) return;
+  const cycle = card.getAttribute('data-cycle');
+  const key = card.getAttribute('data-key');
+  const selected = getOwnedVariant(cycle, key);
+  els.kyberPopover.dataset.cycle = cycle;
+  els.kyberPopover.dataset.key = key;
+  for (const choice of els.kyberPopover.querySelectorAll('.kyber-choice')) {
+    const isSelected = choice.dataset.variant === selected;
+    choice.classList.toggle('selected', isSelected);
+    choice.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+  }
+  activeKyberTrigger = trigger;
+  trigger.setAttribute('aria-expanded', 'true');
+  els.kyberPopover.hidden = false;
+  const anchor = trigger.getBoundingClientRect();
+  const menu = els.kyberPopover.getBoundingClientRect();
+  const left = Math.max(6, Math.min(window.innerWidth - menu.width - 6, anchor.right - menu.width));
+  const below = anchor.bottom + 4;
+  const top = below + menu.height <= window.innerHeight - 6 ? below : Math.max(6, anchor.top - menu.height - 4);
+  els.kyberPopover.style.left = `${left}px`;
+  els.kyberPopover.style.top = `${top}px`;
+}
+function navigateToDroidCard(cycle, targetKey) {
+  if (!cycle || !targetKey) return;
+  els.searchBox.value = '';
+  state.uiSearch = '';
+  forcedJumpKey = targetKey;
+  saveState();
+  render();
+  const destination = [...els.list.querySelectorAll('[data-cycle][data-key]'), ...els.sellableList.querySelectorAll('[data-cycle][data-key]')]
+    .find((card) => card.getAttribute('data-cycle') === cycle && card.getAttribute('data-key') === targetKey);
+  forcedJumpKey = '';
+  if (!destination) return;
+  destination.tabIndex = -1;
+  destination.classList.add('fusion-jump-highlight');
+  destination.scrollIntoView({behavior:'smooth', block:'center'});
+  destination.focus({preventScroll:true});
+  window.setTimeout(() => destination.classList.remove('fusion-jump-highlight'), 1700);
+}
+function jumpToFusionRequirement(badge) {
+  const sourceCard = badge.closest('[data-cycle][data-key]');
+  navigateToDroidCard(sourceCard?.getAttribute('data-cycle'), badge.dataset.targetKey || '');
+}
+
 document.addEventListener('click', (e) => {
+  const fusionIngredient = e.target.closest('.fusion-ingredient');
+  if (fusionIngredient) {
+    navigateToDroidCard(fusionIngredient.dataset.cycle || '', fusionIngredient.dataset.ingredientKey || '');
+    return;
+  }
+  const fusionJump = e.target.closest('.fusion-jump-badge');
+  if (fusionJump) {
+    jumpToFusionRequirement(fusionJump);
+    return;
+  }
+  const kyberChoice = e.target.closest('.kyber-choice');
+  if (kyberChoice && els.kyberPopover?.contains(kyberChoice)) {
+    const cycle = els.kyberPopover.dataset.cycle;
+    const key = els.kyberPopover.dataset.key;
+    const variant = kyberChoice.dataset.variant || '';
+    const currentSelected = getOwnedVariant(cycle, key);
+    closeKyberPopover();
+    if (currentSelected === variant) clearOwnedVariant(cycle, key);
+    else setOwnedVariant(cycle, key, variant);
+    render();
+    return;
+  }
+  const kyberToggle = e.target.closest('.kyber-toggle');
+  if (kyberToggle) {
+    openKyberPopover(kyberToggle);
+    return;
+  }
+  if (els.kyberPopover && !els.kyberPopover.hidden) closeKyberPopover();
   const sellBtn = e.target.closest('.sell-btn');
   if (sellBtn) {
     const cycle = sellBtn.getAttribute('data-cycle');
@@ -6011,6 +8297,15 @@ document.addEventListener('click', (e) => {
   }
   render();
 });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && els.kyberPopover && !els.kyberPopover.hidden) {
+    e.preventDefault();
+    closeKyberPopover(true);
+  }
+});
+window.addEventListener('resize', () => closeKyberPopover());
+window.addEventListener('scroll', () => closeKyberPopover(), true);
 
 
 for (const el of [els.cycleSel, els.currentSel, els.targetSel, els.sortSel, els.modeSel]) {
@@ -6036,7 +8331,7 @@ els.resetAllBtn.addEventListener('click', () => {
   clearAllProgress();
   state.uiCycle = '1';
   state.uiCurrent = '0';
-  state.uiTarget = '40';
+  state.uiTarget = String(MAX_REBIRTH);
   state.uiSort = 'first';
   state.uiSearch = '';
   state.uiMode = 'planning';
@@ -6054,7 +8349,7 @@ applyUiFromState();
 // restore defaults / current browser state
 els.cycleSel.value = state.uiCycle || '1';
 els.currentSel.value = state.uiCurrent || '0';
-els.targetSel.value = state.uiTarget || '40';
+els.targetSel.value = state.uiTarget || String(MAX_REBIRTH);
 els.sortSel.value = state.uiSort || 'first';
 els.searchBox.value = state.uiSearch || '';
 els.modeSel.value = state.uiMode || 'planning';
