@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.0.8</title>
+<title>Droid Tycoon Reference v7.0.9</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -560,7 +560,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.0.8</h1>
+<h1>Droid Tycoon Reference v7.0.9</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -7758,6 +7758,58 @@ function getOwnedVariant(cycle, key) {
   const threshold = getLegacyThreshold(cycle, key);
   return legacySelectedVariantFromThreshold(row, threshold);
 }
+let ownershipSourceCache = new Map();
+function resetOwnershipSourceCache() { ownershipSourceCache = new Map(); }
+function ownershipSourcesForRow(cycle, row, stack = new Set()) {
+  if (!row) return [];
+  const cacheKey = `${cycle}:${row.key}`;
+  if (ownershipSourceCache.has(cacheKey)) return ownershipSourceCache.get(cacheKey);
+  if (stack.has(cacheKey)) return [];
+
+  const nextStack = new Set(stack);
+  nextStack.add(cacheKey);
+  const sources = [];
+  const directVariant = getOwnedVariant(cycle, row.key);
+  if (directVariant) {
+    sources.push({ variant: directVariant, kind: 'direct', sourceName: row.name, sourceKey: row.key });
+  }
+
+  const ingredientName = normalizedDroidName(row.name);
+  for (const resultRow of DB.cycles[String(cycle)] || []) {
+    const recipe = fusionRecipeFor(resultRow);
+    if (!recipe || !recipe.some((name) => normalizedDroidName(name) === ingredientName)) continue;
+    for (const source of ownershipSourcesForRow(cycle, resultRow, nextStack)) {
+      sources.push({
+        variant: source.variant,
+        kind: 'fusion',
+        sourceName: resultRow.name,
+        sourceKey: resultRow.key,
+      });
+    }
+  }
+
+  const deduped = [...new Map(sources.map((source) => [`${source.variant}|${source.kind}|${source.sourceKey}`, source])).values()];
+  ownershipSourceCache.set(cacheKey, deduped);
+  return deduped;
+}
+function bestOwnershipSourceForNeed(sources, need) {
+  const satisfying = sources.filter((source) => satisfiesRequirement(source.variant, need));
+  const candidates = satisfying.length ? satisfying : sources;
+  return [...candidates].sort((a, b) => {
+    if (a.kind !== b.kind) return a.kind === 'direct' ? -1 : 1;
+    return (VARIANT_RANK[b.variant] ?? -1) - (VARIANT_RANK[a.variant] ?? -1);
+  })[0] || null;
+}
+function ownershipSourceDescription(source, satisfiesNeed = true) {
+  if (!source) return 'Not marked owned';
+  const variant = variantDisplayLabel(source.variant);
+  if (source.kind === 'fusion') {
+    return satisfiesNeed
+      ? `Covered by ${variant} ${source.sourceName}`
+      : `Available through ${variant} ${source.sourceName}`;
+  }
+  return `Owned: ${variant}`;
+}
 function setOwnedVariant(cycle, key, value) {
   if (value) state[selectionKey(cycle, key)] = value;
   else delete state[selectionKey(cycle, key)];
@@ -7809,12 +7861,14 @@ function satisfiesRequirement(ownedVariant, neededVariant) {
   return (VARIANT_RANK[ownedVariant] ?? -1) >= (VARIANT_RANK[neededVariant] ?? 0);
 }
 function ownershipStateForNeed(row, cycle, need) {
-  const ownedVariant = getOwnedVariant(cycle, row.key);
-  if (ownedVariant) {
-    return { ownedVariant, own: satisfiesRequirement(ownedVariant, need) ? 2 : 1 };
+  const ownershipSources = ownershipSourcesForRow(cycle, row);
+  if (ownershipSources.length) {
+    const coverageSource = bestOwnershipSourceForNeed(ownershipSources, need);
+    const satisfied = ownershipSources.some((source) => satisfiesRequirement(source.variant, need));
+    return { ownedVariant: coverageSource?.variant || '', own: satisfied ? 2 : 1, ownershipSources, coverageSource };
   }
   const legacyOwn = Number(state[stateKey(cycle, row.key)] || 0);
-  return { ownedVariant: '', own: legacyOwn === 2 ? 2 : legacyOwn === 1 ? 1 : 0 };
+  return { ownedVariant: '', own: legacyOwn === 2 ? 2 : legacyOwn === 1 ? 1 : 0, ownershipSources: [], coverageSource: null };
 }
 function buildSelect(el, max) {
   const options = [];
@@ -7878,6 +7932,7 @@ function reqPill(variant, label, covered, active, blank = false, selected = fals
 }
 function reqPillStrip(row, cycle) {
   const selected = getOwnedVariant(cycle, row.key);
+  const ownershipSources = ownershipSourcesForRow(cycle, row);
   const grouped = groupedRequirements(row);
   const baseVariants = ['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar'];
   const standardPill = (variant) => {
@@ -7885,32 +7940,43 @@ function reqPillStrip(row, cycle) {
     const labelValue = values.length ? String(Math.max(...values)) : '';
     const repeated = values.length > 1;
     const label = repeated ? `${labelValue}*` : labelValue;
-    const covered = !!selected && satisfiesRequirement(selected, variant);
+    const coverageSource = bestOwnershipSourceForNeed(ownershipSources, variant);
+    const covered = !!coverageSource && satisfiesRequirement(coverageSource.variant, variant);
     const active = selected === variant;
     const sortedValues = [...values].sort((a, b) => a - b);
-    const tooltip = repeated
+    const requirementTooltip = repeated
       ? `${variantDisplayLabel(variant)} required at RB ${sortedValues.join(', ')}`
       : (values.length ? `${variantDisplayLabel(variant)} required at RB ${labelValue}` : '');
+    const coverageTooltip = coverageSource?.kind === 'fusion' ? ownershipSourceDescription(coverageSource) : '';
+    const tooltip = [requirementTooltip, coverageTooltip].filter(Boolean).join('. ');
     return reqPill(variant, label, covered, active, !labelValue, active, tooltip);
   };
   const kyberVariants = ['Kyber','Kyber Blue','Kyber Purple','Kyber Yellow'];
   const kyberRequirements = kyberVariants.flatMap((variant) => (grouped[variant] || []).map((rb) => ({variant, rb})));
   const requiredKyber = hardestVariant(...kyberRequirements.map((req) => req.variant));
   const selectedKyber = kyberVariants.includes(selected) ? selected : '';
-  const displayKyber = selectedKyber || requiredKyber || 'Kyber';
+  const derivedKyberSource = [...ownershipSources]
+    .filter((source) => source.kind === 'fusion' && kyberVariants.includes(source.variant))
+    .sort((a, b) => (VARIANT_RANK[b.variant] ?? -1) - (VARIANT_RANK[a.variant] ?? -1))[0] || null;
+  const kyberCoverageSource = requiredKyber
+    ? bestOwnershipSourceForNeed(ownershipSources, requiredKyber)
+    : derivedKyberSource;
+  const kyberCovered = !!kyberCoverageSource && (!requiredKyber || satisfiesRequirement(kyberCoverageSource.variant, requiredKyber));
+  const displayKyber = selectedKyber || requiredKyber || derivedKyberSource?.variant || 'Kyber';
   const kyberRbs = kyberRequirements.map((req) => req.rb);
   const kyberLabelValue = kyberRbs.length ? String(Math.max(...kyberRbs)) : '';
   const kyberLabel = kyberRbs.length > 1 ? `${kyberLabelValue}*` : kyberLabelValue;
   const kyberClasses = ['req-pill', reqPillClass(displayKyber)];
-  if (requiredKyber && selected && satisfiesRequirement(selected, requiredKyber)) kyberClasses.push('covered');
+  if (kyberCovered) kyberClasses.push('covered');
   if (selectedKyber) kyberClasses.push('active', 'selected');
   if (!kyberLabel) kyberClasses.push('blank');
   const kyberRequirementText = kyberRequirements.length
     ? kyberRequirements.map((req) => `${variantDisplayLabel(req.variant)} at RB ${req.rb}`).join(', ')
     : 'No direct Kyber requirement';
   const kyberSelectionText = selectedKyber ? ` Selected ${variantDisplayLabel(selectedKyber)}.` : '';
+  const kyberCoverageText = kyberCoverageSource?.kind === 'fusion' ? ` ${ownershipSourceDescription(kyberCoverageSource, kyberCovered)}.` : '';
   kyberClasses.push('kyber-toggle');
-  const kyberPicker = `<button class="${kyberClasses.join(' ')}" type="button" aria-label="Choose Kyber ownership color for ${row.name}" aria-haspopup="menu" aria-expanded="false" title="${kyberRequirementText}${kyberSelectionText}">${kyberLabel}</button>`;
+  const kyberPicker = `<button class="${kyberClasses.join(' ')}" type="button" aria-label="Choose Kyber ownership color for ${row.name}" aria-haspopup="menu" aria-expanded="false" title="${kyberRequirementText}${kyberSelectionText}${kyberCoverageText}">${kyberLabel}</button>`;
   const pills = baseVariants.map(standardPill).join('') + kyberPicker + standardPill('Scourge');
   return `<div class="req-pills">${pills}</div>`;
 }
@@ -7940,11 +8006,11 @@ function fusionKeepsForIngredient(cycle, ingredientName, currentRb, targetRb) {
     if (!recipe) continue;
     const quantity = recipe.filter((name) => normalizedDroidName(name) === ingredientKey).length;
     if (!quantity) continue;
-    const ownedResult = getOwnedVariant(cycle, resultRow.key);
+    const resultOwnershipSources = ownershipSourcesForRow(cycle, resultRow);
     for (const [rb, code] of resultRow.requirements) {
       if (rb <= currentRb || rb > targetRb) continue;
       const variant = CODE_TO_VARIANT[code] || 'Default';
-      if (ownedResult && satisfiesRequirement(ownedResult, variant)) continue;
+      if (resultOwnershipSources.some((source) => satisfiesRequirement(source.variant, variant))) continue;
       keeps.push({ result: resultRow.name, resultKey: resultRow.key, rb, variant, quantity });
     }
   }
@@ -7972,12 +8038,14 @@ function fusionRecipeNote(row, cycle) {
   const neededVariant = row.need || 'Default';
   const ingredients = [...counts.entries()].map(([name, qty]) => {
     const ingredientRow = (DB.cycles[String(cycle)] || []).find((candidate) => normalizedDroidName(candidate.name) === normalizedDroidName(name));
-    const ownedVariant = ingredientRow ? getOwnedVariant(cycle, ingredientRow.key) : '';
-    const status = !ownedVariant ? 'missing' : (satisfiesRequirement(ownedVariant, neededVariant) ? 'ready' : 'lower');
+    const ownership = ingredientRow ? ownershipStateForNeed(ingredientRow, cycle, neededVariant) : null;
+    const status = !ownership?.own ? 'missing' : (ownership.own === 2 ? 'ready' : 'lower');
     const statusText = status === 'ready' ? 'Ready' : (status === 'lower' ? 'Owned at a lower variance' : 'Still needed');
-    const ownedText = ownedVariant ? variantDisplayLabel(ownedVariant) : 'Not marked owned';
+    const ownershipText = ownership?.coverageSource
+      ? ownershipSourceDescription(ownership.coverageSource, ownership.own === 2)
+      : (ownership?.own ? 'Legacy ownership status' : 'Not marked owned');
     const quantityText = qty > 1 ? ` Recipe requires ${qty}; owned quantity is not tracked.` : '';
-    const tooltip = `${statusText}. Owned: ${ownedText}. Needed: ${variantDisplayLabel(neededVariant)}.${quantityText}`;
+    const tooltip = `${statusText}. ${ownershipText}. Needed: ${variantDisplayLabel(neededVariant)}.${quantityText}`;
     const label = qty > 1 ? `${qty}× ${name}` : name;
     const keyAttr = ingredientRow ? ` data-ingredient-key="${ingredientRow.key}" data-cycle="${cycle}"` : '';
     return `<button class="fusion-ingredient ${status}${qty > 1 ? ' quantity-unknown' : ''}" type="button"${keyAttr} title="${tooltip}" aria-label="${label}. ${tooltip} Click to jump to this droid.">${label}</button>`;
@@ -8086,8 +8154,7 @@ function highestPossibleRebirth(cycle, currentRb, targetRb) {
     const reqs = requirementsAtRb(cycle, rb);
     if (!reqs.length) break;
     const canMeet = reqs.every(({row, variant}) => {
-      const owned = getOwnedVariant(cycle, row.key);
-      return owned && satisfiesRequirement(owned, variant);
+      return ownershipStateForNeed(row, cycle, variant).own === 2;
     });
     if (!canMeet) break;
     highest = rb;
@@ -8115,8 +8182,7 @@ function renderHighestPossible(cycle, currentRb, targetRb) {
   }
 
   els.nextDroidsList.innerHTML = reqs.slice(0, 3).map(({row, variant}) => {
-    const owned = getOwnedVariant(cycle, row.key);
-    const satisfied = !!owned && satisfiesRequirement(owned, variant);
+    const satisfied = ownershipStateForNeed(row, cycle, variant).own === 2;
     const check = satisfied ? '✓' : '';
     const checkCls = satisfied ? 'next-req-check' : 'next-req-check empty-check';
     const pillCls = `next-req-pill ${reqPillClass(variant)}`;
@@ -8130,6 +8196,7 @@ function renderHighestPossible(cycle, currentRb, targetRb) {
 
 function render() {
   closeKyberPopover();
+  resetOwnershipSourceCache();
   const cycle = els.cycleSel.value;
   const data = DB.cycles[cycle] || [];
   const currentRebirth = Number(els.currentSel.value);
@@ -8162,7 +8229,8 @@ function render() {
     const firstValues = [nextRequired(row, currentRebirth, targetRebirth), ...fusionKeeps.map((keep) => keep.rb)].filter((value) => value !== null);
     const first = firstValues.length ? Math.min(...firstValues) : Number.POSITIVE_INFINITY;
     const last = through;
-    const sellable = own > 0 && !fusionKeeps.length && (directThrough === null ? !!row.supportOnly : directThrough <= currentRebirth);
+    const directlyOwned = !!getOwnedVariant(cycle, row.key) || Number(state[stateKey(cycle, row.key)] || 0) > 0;
+    const sellable = directlyOwned && !fusionKeeps.length && (directThrough === null ? !!row.supportOnly : directThrough <= currentRebirth);
     const fusionSearch = fusionKeeps.map((keep) => keep.result).join(' ').toLowerCase();
     const matches = !q || row.name.toLowerCase().includes(q) || row.rarity.toLowerCase().includes(q) || need.toLowerCase().includes(q) || fusionSearch.includes(q);
     const relevant = !row.supportOnly || fusionKeeps.length > 0;
