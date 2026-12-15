@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.3.0</title>
+<title>Droid Tycoon Reference v7.3.1</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -725,7 +725,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.3.0</h1>
+<h1>Droid Tycoon Reference v7.3.1</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -8490,6 +8490,25 @@ function fusionKeepsForIngredient(cycle, ingredientName, currentRb, targetRb) {
   }
   return keeps.sort((a, b) => a.rb - b.rb || a.result.localeCompare(b.result));
 }
+// A fusion cannot be sold if its removal would leave a future component requirement uncovered.
+function fusionProvidesNecessaryCoverage(cycle, row, currentRb, targetRb) {
+  const recipe = fusionRecipeFor(row);
+  if (!recipe) return false;
+  const productName = normalizedDroidName(row.name);
+  const ingredients = new Set(recipe.map(normalizedDroidName));
+  for (const component of DB.cycles[String(cycle)] || []) {
+    if (!ingredients.has(normalizedDroidName(component.name))) continue;
+    const sources = ownershipSourcesForRow(cycle, component);
+    const isSoldSource = (source) => source.kind === 'fusion' && normalizedDroidName(source.sourceName) === productName;
+    for (const [rb, code] of component.requirements) {
+      if (rb <= currentRb || rb > targetRb) continue;
+      const need = CODE_TO_VARIANT[code] || 'Default';
+      if (sources.some((source) => isSoldSource(source) && satisfiesRequirement(source.variant, need)) &&
+          !sources.some((source) => !isSoldSource(source) && satisfiesRequirement(source.variant, need))) return true;
+    }
+  }
+  return false;
+}
 function fusionKeepParts(keeps) {
   if (!keeps.length) return '';
   return keeps.map((keep) => `KEEP${keep.quantity > 1 ? ` ×${keep.quantity}` : ''} → ${keep.result} · RB${keep.rb}`);
@@ -8721,7 +8740,8 @@ function render() {
     const first = firstValues.length ? Math.min(...firstValues) : Number.POSITIVE_INFINITY;
     const last = through;
     const directlyOwned = !!getOwnedVariant(cycle, row.key) || Number(state[stateKey(cycle, row.key)] || 0) > 0;
-    const sellable = directlyOwned && !fusionKeeps.length && (directThrough === null ? !!row.supportOnly : directThrough <= currentRebirth);
+    const sellable = directlyOwned && !fusionKeeps.length && (directThrough === null ? !!row.supportOnly : directThrough <= currentRebirth)
+      && !fusionProvidesNecessaryCoverage(cycle, row, currentRebirth, targetRebirth);
     const futureFusionSearch = fusionKeeps.map((keep) => keep.result);
     const fusionProductSearch = fusionUsesForIngredient(row.name).map((use) => use.product);
     const fusionIngredientSearch = fusionRecipeFor(row) || [];
