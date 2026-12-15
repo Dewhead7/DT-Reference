@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.2.0</title>
+<title>Droid Tycoon Reference v7.3.0</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -725,7 +725,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.2.0</h1>
+<h1>Droid Tycoon Reference v7.3.0</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -8689,7 +8689,7 @@ function render() {
   const targetRebirth = Number(els.targetSel.value);
   const q = els.searchBox.value.trim().toLowerCase();
   const sortMode = els.sortSel.value;
-  const viewMode = els.modeSel.value;
+  const viewMode = q ? 'all' : els.modeSel.value;
 
   els.currentMinusBtn.disabled = currentRebirth <= 0;
   els.currentPlusBtn.disabled = currentRebirth >= MAX_REBIRTH;
