@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.1.1</title>
+<title>Droid Tycoon Reference v7.1.2</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -348,6 +348,7 @@
   .fusion-collapse-btn { display: grid; place-items: center; width: 27px; min-width: 27px; min-height: 27px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #8ea3ba; text-align: center; cursor: pointer; }
   .fusion-collapse-btn:hover,
   .fusion-collapse-btn:focus-visible { color: #d6e8f8; background: rgba(255,255,255,.045); outline: none; }
+  .fusion-collapse-btn:disabled { opacity: .56; cursor: default; }
   .fusion-collapse-chevron { font-size: 13px; line-height: 1; }
   .fusion-edit-popover {
     position: fixed;
@@ -687,7 +688,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.1.1</h1>
+<h1>Droid Tycoon Reference v7.1.2</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -8138,27 +8139,44 @@ function renderFusionRelated() {
     els.fusionRelated.appendChild(button);
   }
 }
-function renderFusionInventory() {
+function renderFusionInventory(query = '') {
   if (!els.fusionOwnedList) return;
   const cycle = els.cycleSel.value;
   const collapsed = state.uiFusionCollapsed === true;
+  const normalizedQuery = String(query || '').trim().toLowerCase();
   const owned = fusionProducts()
-    .map((product) => ({ product, variant: getFusionOwnedVariant(cycle, product) }))
+    .map((product) => {
+      const variant = getFusionOwnedVariant(cycle, product);
+      const ingredients = DB.fusionRecipes?.[product] || [];
+      return {
+        product,
+        variant,
+        searchText: [product, variantDisplayLabel(variant), ...ingredients].join(' ').toLowerCase(),
+      };
+    })
     .filter((entry) => entry.variant);
-  els.fusionCount.textContent = `${owned.length} recorded`;
-  els.fusionOwnedList.hidden = collapsed;
-  const collapseGlyph = collapsed ? '⌄' : '⌃';
+  const visibleOwned = normalizedQuery
+    ? owned.filter((entry) => entry.searchText.includes(normalizedQuery))
+    : owned;
+  const searchOverride = !!normalizedQuery && visibleOwned.length > 0;
+  const effectiveCollapsed = collapsed && !searchOverride;
+  els.fusionCount.textContent = normalizedQuery && !effectiveCollapsed
+    ? `${visibleOwned.length} match${visibleOwned.length === 1 ? '' : 'es'}`
+    : `${owned.length} recorded`;
+  els.fusionOwnedList.hidden = effectiveCollapsed;
+  const collapseGlyph = effectiveCollapsed ? '⌄' : '⌃';
   for (const glyph of els.fusionCollapseBtn.querySelectorAll('.fusion-collapse-chevron')) glyph.textContent = collapseGlyph;
-  els.fusionCollapseBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-  els.fusionCollapseBtn.setAttribute('aria-label', collapsed ? 'Show Fusion Inventory' : 'Hide Fusion Inventory');
+  els.fusionCollapseBtn.setAttribute('aria-expanded', effectiveCollapsed ? 'false' : 'true');
+  els.fusionCollapseBtn.setAttribute('aria-label', searchOverride ? 'Fusion Inventory shown for search results' : (effectiveCollapsed ? 'Show Fusion Inventory' : 'Hide Fusion Inventory'));
+  els.fusionCollapseBtn.disabled = searchOverride;
   els.fusionOwnedList.innerHTML = '';
-  if (!owned.length) {
+  if (!visibleOwned.length) {
     const empty = document.createElement('div');
     empty.className = 'fusion-owned-empty';
-    empty.textContent = 'No fusion droids recorded for this Path.';
+    empty.textContent = normalizedQuery ? 'No recorded fusion matches this search.' : 'No fusion droids recorded for this Path.';
     els.fusionOwnedList.appendChild(empty);
   } else {
-    for (const entry of owned) {
+    for (const entry of visibleOwned) {
       const row = document.createElement('div');
       row.className = 'fusion-owned-row';
       const marker = document.createElement('button');
@@ -8635,7 +8653,7 @@ function render() {
 
   els.currentMinusBtn.disabled = currentRebirth <= 0;
   els.currentPlusBtn.disabled = currentRebirth >= MAX_REBIRTH;
-  renderFusionInventory();
+  renderFusionInventory(q);
   if (!els.fusionPanel.hidden) selectFusionProduct(els.fusionProductSel.value || fusionProducts()[0]);
 
   renderHighestPossible(cycle, currentRebirth, targetRebirth);
