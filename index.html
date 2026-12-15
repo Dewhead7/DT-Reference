@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.1.2</title>
+<title>Droid Tycoon Reference v7.2.0</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -84,6 +84,43 @@
   .rb-step:disabled { opacity: .38; cursor: default; }
   .field { min-width: 0; }
   .label { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+  .label-with-help { display: flex; align-items: center; gap: 4px; }
+  .label-with-help .help-btn { margin-top: -2px; }
+  .help-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0;
+    border: 1px solid #617086;
+    border-radius: 999px;
+    background: transparent;
+    color: #a9b8ca;
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: help;
+  }
+  .help-btn:hover,
+  .help-btn:focus-visible,
+  .help-btn[aria-expanded="true"] { border-color: #a8c3dd; color: #e2edf8; background: rgba(125,211,252,.08); outline: none; }
+  .help-tooltip {
+    position: fixed;
+    z-index: 1100;
+    max-width: min(280px, calc(100vw - 12px));
+    padding: 7px 9px;
+    border: 1px solid #52657d;
+    border-radius: 9px;
+    background: #111824;
+    color: #e7eef7;
+    box-shadow: 0 7px 22px rgba(0,0,0,.54);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  .help-tooltip[hidden] { display: none; }
   .control {
     width: 100%;
     min-width: 0;
@@ -688,7 +725,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.1.2</h1>
+<h1>Droid Tycoon Reference v7.2.0</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -705,7 +742,7 @@
 </div>
 <div class="rebirth-top">
 <div class="field">
-<div class="label">Path</div>
+<div class="label label-with-help"><span>Path</span><button aria-label="About Path" class="help-btn" data-help="Current Rebirth Path" type="button">?</button></div>
 <select aria-label="Super Rebirth path" class="control" id="cycleSel">
 <option value="1">Path 1</option>
 <option value="2">Path 2</option>
@@ -716,14 +753,14 @@
 </select>
 </div>
 <div class="field">
-<div class="label">Target RB</div>
+<div class="label label-with-help"><span>Target RB</span><button aria-label="About Target RB" class="help-btn" data-help="Where do you plan to stop and SRB?" type="button">?</button></div>
 <select aria-label="Target rebirth" class="control" id="targetSel"></select>
 </div>
 </div>
 </div>
 <div class="rebirth-side">
 <div class="field">
-<div class="label">Current RB</div>
+<div class="label label-with-help"><span>Current RB</span><button aria-label="About Current RB" class="help-btn" data-help="Your current rebirth on this Path. Use − and + to adjust it." type="button">?</button></div>
 <div class="current-stepper">
 <button aria-label="Decrease current rebirth" class="control rb-step" id="currentMinusBtn" type="button">−</button>
 <select aria-label="Current rebirth" class="control" id="currentSel"></select>
@@ -735,17 +772,17 @@
 </div>
 <div class="max-rb-panel">
 <div class="max-rb-summary">
-<div class="k">Highest Rebirth with current droid inventory</div>
+<div class="k label-with-help"><span>Highest Rebirth</span><button aria-label="About Highest Rebirth" class="help-btn" data-help="Highest rebirth achievable with your recorded droid and fusion inventory." type="button">?</button></div>
 <div class="v" id="highestPossibleRb">0</div>
 </div>
 <div class="max-rb-next">
-<div class="max-rb-next-head" id="nextDroidsHead">Next 3 Droids Needed</div>
+<div class="max-rb-next-head label-with-help" id="nextDroidsHead"><span id="nextDroidsHeadText">Next 3 Droids Needed</span><button aria-label="About Next 3 Droids Needed" class="help-btn" data-help="Shows the earliest unmet requirements after Current RB. Click a name to jump or its variance to mark it owned." type="button">?</button></div>
 <div class="next-req-list" id="nextDroidsList"></div>
 </div>
 </div>
 <section class="fusion-inventory" aria-labelledby="fusionInventoryTitle">
 <div class="fusion-inventory-head">
-<div class="fusion-inventory-title" id="fusionInventoryTitle">Fusion Inventory</div>
+<div class="fusion-inventory-title label-with-help" id="fusionInventoryTitle"><span>Fusion Inventory</span><button aria-label="About Fusion Inventory" class="help-btn" data-help="Add fusions that you own that are not required in this path so their components can count toward progression" type="button">?</button></div>
 <div class="fusion-count" id="fusionCount">0 recorded</div>
 <button aria-expanded="false" class="control fusion-add-btn" id="addFusionBtn" type="button">+ Add</button>
 <button aria-expanded="true" aria-label="Hide Fusion Inventory" class="fusion-collapse-btn" id="fusionCollapseBtn" type="button"><span aria-hidden="true" class="fusion-collapse-chevron">⌃</span></button>
@@ -782,11 +819,11 @@
 </section>
 <div class="listbar">
 <div class="listtool">
-<div class="label">Search</div>
+<div class="label label-with-help"><span>Search</span><button aria-label="About Search" class="help-btn" data-help="Searches droid names, rarity, required variance, fusion recipes, components, and recorded Fusion Inventory." type="button">?</button></div>
 <input aria-label="Search droid" class="control" id="searchBox" placeholder="Search droid"/>
 </div>
 <div class="listtool">
-<div class="label">Sort</div>
+<div class="label label-with-help"><span>Sort</span><button aria-label="About Sort" class="help-btn" data-help="Controls how the droid list is ordered." type="button">?</button></div>
 <select aria-label="Sort mode" class="control" id="sortSel">
 <option value="first">Next Rebirth</option>
 <option value="last">Last Rebirth</option>
@@ -795,7 +832,7 @@
 </select>
 </div>
 <div class="listtool">
-<div class="label">View</div>
+<div class="label label-with-help"><span>View</span><button aria-label="About View" class="help-btn" data-help="All shows every relevant droid. Planning shows future requirements. Needed shows only incomplete future requirements." type="button">?</button></div>
 <select aria-label="View" class="control" id="modeSel">
 <option value="all">All</option>
 <option value="planning">Planning</option>
@@ -807,7 +844,7 @@
 <div class="empty" id="empty" style="display:none;">No rows match the current filters.</div>
 <div class="sellable-wrap">
 <div class="section-head">
-<div class="label">Sellable</div>
+<div class="label label-with-help"><span>Sellable</span><button aria-label="About Sellable" class="help-btn" data-help="Droids you no longer need for later progression or fusions" type="button">?</button></div>
 <div class="section-note">Owned droids whose window is behind Current RB.</div>
 </div>
 <div class="sellable-list" id="sellableList"></div>
@@ -847,6 +884,7 @@
   <button aria-label="Kyber Yellow" class="fusion-owned-marker fusion-edit-choice kyber-yellow" data-edit-fusion-variant="Kyber Yellow" role="menuitemradio" title="Kyber Yellow" type="button"></button>
   <button aria-label="Scourge" class="fusion-owned-marker fusion-edit-choice scourge" data-edit-fusion-variant="Scourge" role="menuitemradio" title="Scourge" type="button"></button>
 </div>
+<div class="help-tooltip" id="helpTooltip" role="tooltip" hidden></div>
 <!-- DATABASE SECTION: edit only this block when requirements change -->
 <script id="droid-db" type="application/json">{
   "varianceOrder": [
@@ -7725,6 +7763,7 @@ const els = {
   sellableEmpty: document.getElementById('sellableEmpty'),
   highestPossibleRb: document.getElementById('highestPossibleRb'),
   nextDroidsHead: document.getElementById('nextDroidsHead'),
+  nextDroidsHeadText: document.getElementById('nextDroidsHeadText'),
   nextDroidsList: document.getElementById('nextDroidsList'),
   addFusionBtn: document.getElementById('addFusionBtn'),
   fusionCount: document.getElementById('fusionCount'),
@@ -7738,6 +7777,7 @@ const els = {
   fusionCollapseBtn: document.getElementById('fusionCollapseBtn'),
   fusionEditPopover: document.getElementById('fusionEditPopover'),
   kyberPopover: document.getElementById('kyberPopover'),
+  helpTooltip: document.getElementById('helpTooltip'),
 };
 
 const DEFAULT_PROFILE_ID = 'default';
@@ -8613,13 +8653,13 @@ function renderHighestPossible(cycle, currentRb, targetRb) {
   els.nextDroidsList.innerHTML = '';
 
   if (highest >= targetRb) {
-    els.nextDroidsHead.textContent = 'Next 3 Droids Needed';
+    els.nextDroidsHeadText.textContent = 'Next 3 Droids Needed';
     els.nextDroidsList.innerHTML = '<div class="max-rb-next-empty">Target reached</div>';
     return;
   }
 
   const nextRb = highest + 1;
-  els.nextDroidsHead.textContent = `Next 3 Droids Needed · RB ${nextRb}`;
+  els.nextDroidsHeadText.textContent = `Next 3 Droids Needed · RB ${nextRb}`;
   const reqs = requirementsAtRb(cycle, nextRb);
   if (!reqs.length) {
     els.nextDroidsList.innerHTML = '<div class="max-rb-next-empty">No requirement data for this rebirth</div>';
@@ -8727,6 +8767,8 @@ function render() {
 
 let activeKyberTrigger = null;
 let activeFusionEditTrigger = null;
+let activeHelpTrigger = null;
+let helpTooltipPinned = false;
 let forcedJumpKey = '';
 function closeKyberPopover(restoreFocus = false) {
   if (!els.kyberPopover) return;
@@ -8808,6 +8850,55 @@ function openFusionEditPopover(trigger) {
   els.fusionEditPopover.style.left = `${left}px`;
   els.fusionEditPopover.style.top = `${top}px`;
 }
+function closeHelpTooltip(restoreFocus = false) {
+  if (!els.helpTooltip) return;
+  const trigger = activeHelpTrigger;
+  if (trigger?.isConnected) {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.removeAttribute('aria-describedby');
+  }
+  els.helpTooltip.hidden = true;
+  activeHelpTrigger = null;
+  helpTooltipPinned = false;
+  if (restoreFocus && trigger?.isConnected) trigger.focus({ preventScroll: true });
+}
+function openHelpTooltip(trigger, pinned = false) {
+  if (!els.helpTooltip || !trigger?.dataset.help) return;
+  if (activeHelpTrigger && activeHelpTrigger !== trigger) closeHelpTooltip();
+  activeHelpTrigger = trigger;
+  helpTooltipPinned = pinned;
+  els.helpTooltip.textContent = trigger.dataset.help;
+  trigger.setAttribute('aria-expanded', 'true');
+  trigger.setAttribute('aria-describedby', 'helpTooltip');
+  els.helpTooltip.hidden = false;
+  const anchor = trigger.getBoundingClientRect();
+  const tooltip = els.helpTooltip.getBoundingClientRect();
+  const left = Math.max(6, Math.min(window.innerWidth - tooltip.width - 6, anchor.left));
+  const below = anchor.bottom + 6;
+  const top = below + tooltip.height <= window.innerHeight - 6 ? below : Math.max(6, anchor.top - tooltip.height - 6);
+  els.helpTooltip.style.left = `${left}px`;
+  els.helpTooltip.style.top = `${top}px`;
+}
+for (const trigger of document.querySelectorAll('.help-btn[data-help]')) {
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.addEventListener('mouseenter', () => {
+    if (!helpTooltipPinned) openHelpTooltip(trigger);
+  });
+  trigger.addEventListener('mouseleave', () => {
+    if (!helpTooltipPinned) closeHelpTooltip();
+  });
+  trigger.addEventListener('focus', () => {
+    if (!helpTooltipPinned || activeHelpTrigger !== trigger) openHelpTooltip(trigger);
+  });
+  trigger.addEventListener('blur', () => {
+    if (!helpTooltipPinned) closeHelpTooltip();
+  });
+  trigger.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (activeHelpTrigger === trigger && helpTooltipPinned) closeHelpTooltip(true);
+    else openHelpTooltip(trigger, true);
+  });
+}
 function navigateToDroidCard(cycle, targetKey) {
   if (!cycle || !targetKey) return;
   forcedJumpKey = targetKey;
@@ -8835,6 +8926,7 @@ function jumpToFusionRequirement(badge) {
 }
 
 document.addEventListener('click', (e) => {
+  if (activeHelpTrigger && !e.target.closest('.help-btn')) closeHelpTooltip();
   const nextPill = e.target.closest('[data-next-variant]');
   if (nextPill) {
     markNextRequirement(nextPill.dataset.nextCycle || '', nextPill.dataset.nextKey || '', nextPill.dataset.nextVariant || '');
@@ -8937,7 +9029,10 @@ document.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && els.fusionEditPopover && !els.fusionEditPopover.hidden) {
+  if (e.key === 'Escape' && els.helpTooltip && !els.helpTooltip.hidden) {
+    e.preventDefault();
+    closeHelpTooltip(true);
+  } else if (e.key === 'Escape' && els.fusionEditPopover && !els.fusionEditPopover.hidden) {
     e.preventDefault();
     closeFusionEditPopover(true);
   } else if (e.key === 'Escape' && els.kyberPopover && !els.kyberPopover.hidden) {
@@ -8948,8 +9043,8 @@ document.addEventListener('keydown', (e) => {
     closeFusionPanel();
   }
 });
-window.addEventListener('resize', () => { closeKyberPopover(); closeFusionEditPopover(); });
-window.addEventListener('scroll', () => { closeKyberPopover(); closeFusionEditPopover(); }, true);
+window.addEventListener('resize', () => { closeKyberPopover(); closeFusionEditPopover(); closeHelpTooltip(); });
+window.addEventListener('scroll', () => { closeKyberPopover(); closeFusionEditPopover(); closeHelpTooltip(); }, true);
 
 function stepCurrentRebirth(delta) {
   const current = Number(els.currentSel.value || 0);
