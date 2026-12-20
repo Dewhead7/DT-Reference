@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.3.1</title>
+<title>Droid Tycoon Reference v7.4.0</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -404,6 +404,11 @@
   .fusion-edit-choice.selected { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent); }
   .listbar { display: grid; grid-template-columns: 1fr 1fr .5fr; gap: 6px; margin-top: 8px; }
   .listtool { min-width: 0; }
+  .search-field { position: relative; }
+  .search-field #searchBox { padding-right: 29px; }
+  #clearSearchBtn { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 26px; height: 28px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+  #clearSearchBtn:hover, #clearSearchBtn:focus-visible { color: var(--text); background: rgba(255,255,255,.08); }
+  #clearSearchBtn[hidden] { display: none; }
   .listtool .control { height: 34px; }
   .list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
   .card {
@@ -725,7 +730,7 @@
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.3.1</h1>
+<h1>Droid Tycoon Reference v7.4.0</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -820,7 +825,7 @@
 <div class="listbar">
 <div class="listtool">
 <div class="label label-with-help"><span>Search</span><button aria-label="About Search" class="help-btn" data-help="Searches droid names, rarity, required variance, fusion recipes, components, and recorded Fusion Inventory." type="button">?</button></div>
-<input aria-label="Search droid" class="control" id="searchBox" placeholder="Search droid"/>
+<div class="search-field"><input aria-label="Search droid" class="control" id="searchBox" placeholder="Search droid"/><button type="button" id="clearSearchBtn" aria-label="Clear search" title="Clear search" hidden>×</button></div>
 </div>
 <div class="listtool">
 <div class="label label-with-help"><span>Sort</span><button aria-label="About Sort" class="help-btn" data-help="Controls how the droid list is ordered." type="button">?</button></div>
@@ -8706,6 +8711,7 @@ function render() {
   const data = DB.cycles[cycle] || [];
   const currentRebirth = Number(els.currentSel.value);
   const targetRebirth = Number(els.targetSel.value);
+  document.getElementById("clearSearchBtn").hidden = !els.searchBox.value;
   const q = els.searchBox.value.trim().toLowerCase();
   const sortMode = els.sortSel.value;
   const viewMode = q ? 'all' : els.modeSel.value;
@@ -9104,6 +9110,11 @@ for (const el of [els.cycleSel, els.currentSel, els.targetSel, els.sortSel, els.
 // Search results already redraw on every keystroke. Redrawing again when the
 // field loses focus can replace an ownership pill midway through its click.
 els.searchBox.addEventListener('input', render);
+document.getElementById('clearSearchBtn').addEventListener('click', () => {
+  els.searchBox.value = '';
+  els.searchBox.dispatchEvent(new Event('input', {bubbles: true}));
+  els.searchBox.focus({preventScroll: true});
+});
 els.profileSel.addEventListener('change', () => switchProfile(els.profileSel.value));
 els.newProfileBtn.addEventListener('click', createBlankProfile);
 els.renameProfileBtn.addEventListener('click', renameActiveProfile);
