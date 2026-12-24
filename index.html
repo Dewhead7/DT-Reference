@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Droid Tycoon Reference v7.4.0</title>
+<title>Droid Tycoon Reference v7.5.1</title>
 <style>
   :root {
     --panel-width: 460px;
@@ -319,6 +319,7 @@
   .next-req-pill.kyber-blue { color: #f2fcff; background: radial-gradient(circle at 50% 28%, #f4fdff 0 12%, #8eeaff 27%, #20c8ff 60%, #0067c8 100%); border-color: #76e5ff; text-shadow: 0 0 3px rgba(0,66,120,.75); box-shadow: 0 0 6px rgba(40,202,255,.55), inset 0 0 4px rgba(255,255,255,.84); }
   .next-req-pill.kyber-purple { color: #fff; background: radial-gradient(circle at 50% 28%, #fff4ff 0 12%, #ff9bff 27%, #ef55ff 58%, #a70bc9 100%); border-color: #ff8cff; text-shadow: 0 0 3px rgba(89,0,100,.82); box-shadow: 0 0 6px rgba(239,76,255,.58), inset 0 0 4px rgba(255,255,255,.86); }
   .next-req-pill.kyber-yellow { color: #302600; background: radial-gradient(circle at 50% 28%, #fffef3 0 14%, #fff9a8 28%, #fff04a 60%, #d9ad00 100%); border-color: #fff477; text-shadow: 0 0 2px rgba(255,255,255,.74); box-shadow: 0 0 6px rgba(255,235,55,.56), inset 0 0 4px rgba(255,255,255,.88); }
+  .next-req-pill.kyber-red { color: #fff5f5; background: radial-gradient(circle at 50% 28%, #fff5f5 0 14%, #ffaaaa 28%, #ff3030 60%, #b00000 100%); border-color: #ff7777; text-shadow: 0 0 2px rgba(255,255,255,.74); box-shadow: 0 0 6px rgba(255,45,45,.56), inset 0 0 4px rgba(255,255,255,.88); }
   .next-req-pill.scourge { color: #ffe4e6; background: linear-gradient(180deg, #7f1d1d 0%, #3f0c12 56%, #170408 100%); border-color: #ef4444; }
   .max-rb-next-empty { color: var(--muted); font-size: 10px; font-weight: 700; padding-top: 1px; }
   .fusion-inventory {
@@ -351,7 +352,7 @@
   .fusion-product-field { min-width: 0; }
   .fusion-product-field .control { height: 32px; }
   .fusion-save-btn { width: auto; min-height: 32px; text-align: center !important; color: #06230f; background: #32d878; border-color: #32d878; font-weight: 900; }
-  .fusion-variant-picker { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: 7px; }
+  .fusion-variant-picker { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; margin-top: 7px; }
   .fusion-variant-choice { min-width: 0; width: 100%; height: 24px; padding: 0; font-size: 7px; font-weight: 900; text-align: center !important; border-radius: 999px; }
   .fusion-variant-choice.selected { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent); transform: translateY(-1px); }
   .fusion-related { margin-top: 7px; color: #9fb1c6; font-size: 9px; }
@@ -374,6 +375,7 @@
   .fusion-owned-marker.kyber-blue { background: radial-gradient(circle at 50% 28%, #f4fdff 0 12%, #20c8ff 60%, #0067c8 100%); border-color: #76e5ff; box-shadow: 0 0 6px rgba(40,202,255,.55); }
   .fusion-owned-marker.kyber-purple { background: radial-gradient(circle at 50% 28%, #fff4ff 0 12%, #ef55ff 58%, #a70bc9 100%); border-color: #ff8cff; box-shadow: 0 0 6px rgba(239,76,255,.58); }
   .fusion-owned-marker.kyber-yellow { background: radial-gradient(circle at 50% 28%, #fffef3 0 14%, #fff04a 60%, #d9ad00 100%); border-color: #fff477; box-shadow: 0 0 6px rgba(255,235,55,.56); }
+  .fusion-owned-marker.kyber-red { background: radial-gradient(circle at 50% 28%, #fff5f5 0 14%, #ff3030 60%, #b00000 100%); border-color: #ff7777; box-shadow: 0 0 6px rgba(255,45,45,.56); }
   .fusion-owned-marker.scourge { background: linear-gradient(180deg, #7f1d1d, #170408); border-color: #ef4444; box-shadow: 0 0 5px rgba(239,68,68,.36); }
   .fusion-owned-details { min-width: 0; }
   .fusion-owned-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 900; }
@@ -448,6 +450,7 @@
   .need-kyber-blue { color: #4fc3ff; text-shadow: 0 0 4px rgba(79,195,255,.32); }
   .need-kyber-purple { color: #b26cff; text-shadow: 0 0 4px rgba(178,108,255,.32); }
   .need-kyber-yellow { color: #ffe45e; text-shadow: 0 0 4px rgba(255,228,94,.28); }
+  .need-kyber-red { color: #ff6666; text-shadow: 0 0 4px rgba(255,65,65,.28); }
   .need-scourge { color: #fb7185; text-shadow: 0 0 4px rgba(251,113,133,.30); }
   .chip.default { color: #364152; background: var(--default-bg); border-color: #cfd6e2; }
   .chip.gold { color: #6b4a00; background: linear-gradient(180deg, #fff4c0, var(--gold-bg)); border-color: var(--gold); }
@@ -679,6 +682,7 @@
     cursor: pointer;
     box-shadow: 0 1px 0 rgba(255,255,255,.14) inset;
   }
+  .kyber-choice.kyber-blank { background: #242b38; border: 1px dashed #8795a8; }
   .kyber-choice:hover,
   .kyber-choice:focus-visible { transform: scale(1.12); outline: 1px solid rgba(255,255,255,.9); outline-offset: 1px; }
   .kyber-choice.selected { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent); }
@@ -686,9 +690,11 @@
   .kyber-choice.kyber-blue { --kyber-glow: rgba(40,202,255,.74); background: radial-gradient(circle at 50% 30%, #f4fdff 0 13%, #8eeaff 30%, #20c8ff 62%, #0067c8 100%); border-color: #76e5ff; box-shadow: 0 0 5px rgba(40,202,255,.56), inset 0 0 3px rgba(255,255,255,.84); }
   .kyber-choice.kyber-purple { --kyber-glow: rgba(239,76,255,.76); background: radial-gradient(circle at 50% 30%, #fff4ff 0 13%, #ff9bff 30%, #ef55ff 60%, #a70bc9 100%); border-color: #ff8cff; box-shadow: 0 0 5px rgba(239,76,255,.58), inset 0 0 3px rgba(255,255,255,.86); }
   .kyber-choice.kyber-yellow { --kyber-glow: rgba(255,235,55,.74); background: radial-gradient(circle at 50% 30%, #fffef3 0 15%, #fff9a8 30%, #fff04a 62%, #d9ad00 100%); border-color: #fff477; box-shadow: 0 0 5px rgba(255,235,55,.56), inset 0 0 3px rgba(255,255,255,.88); }
+  .kyber-choice.kyber-red { --kyber-glow: rgba(255,45,45,.74); background: radial-gradient(circle at 50% 30%, #fff5f5 0 15%, #ffaaaa 30%, #ff3030 62%, #b00000 100%); border-color: #ff7777; box-shadow: 0 0 5px rgba(255,45,45,.56), inset 0 0 3px rgba(255,255,255,.88); }
   .kyber-choice.selected.kyber,
   .kyber-choice.selected.kyber-blue,
   .kyber-choice.selected.kyber-purple,
+  .kyber-choice.selected.kyber-red,
   .kyber-choice.selected.kyber-yellow { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent), 0 0 7px var(--kyber-glow); }
   .req-pill.default { --pill-bg: linear-gradient(180deg, #ffffff, #edf2f7); border-color: #d6dde7; }
   .req-pill.gold { --pill-bg: linear-gradient(180deg, #f3d96f, #c89b00); border-color: #d6a100; }
@@ -701,13 +707,16 @@
   .req-pill.kyber-blue { --kyber-glow: rgba(40,202,255,.78); --pill-bg: radial-gradient(circle at 50% 28%, #f4fdff 0 12%, #8eeaff 27%, #20c8ff 60%, #0067c8 100%); --pill-fg: #f2fcff; border-color: #76e5ff; text-shadow: 0 0 2px rgba(0,54,100,.78); box-shadow: 0 0 4px rgba(40,202,255,.60), inset 0 0 3px rgba(255,255,255,.86); }
   .req-pill.kyber-purple { --kyber-glow: rgba(239,76,255,.80); --pill-bg: radial-gradient(circle at 50% 28%, #fff4ff 0 12%, #ff9bff 27%, #ef55ff 58%, #a70bc9 100%); --pill-fg: #fff; border-color: #ff8cff; text-shadow: 0 0 2px rgba(86,0,98,.82); box-shadow: 0 0 4px rgba(239,76,255,.62), inset 0 0 3px rgba(255,255,255,.88); }
   .req-pill.kyber-yellow { --kyber-glow: rgba(255,235,55,.78); --pill-bg: radial-gradient(circle at 50% 28%, #fffef3 0 14%, #fff9a8 28%, #fff04a 60%, #d9ad00 100%); --pill-fg: #302600; border-color: #fff477; box-shadow: 0 0 4px rgba(255,235,55,.60), inset 0 0 3px rgba(255,255,255,.90); }
+  .req-pill.kyber-red { --kyber-glow: rgba(255,45,45,.78); --pill-bg: radial-gradient(circle at 50% 28%, #fff5f5 0 14%, #ffaaaa 28%, #ff3030 60%, #b00000 100%); --pill-fg: #fff5f5; border-color: #ff7777; box-shadow: 0 0 4px rgba(255,45,45,.60), inset 0 0 3px rgba(255,255,255,.90); }
   .req-pill.selected.kyber,
   .req-pill.selected.kyber-blue,
   .req-pill.selected.kyber-purple,
+  .req-pill.selected.kyber-red,
   .req-pill.selected.kyber-yellow,
   .kyber-toggle[aria-expanded="true"].kyber,
   .kyber-toggle[aria-expanded="true"].kyber-blue,
   .kyber-toggle[aria-expanded="true"].kyber-purple,
+  .kyber-toggle[aria-expanded="true"].kyber-red,
   .kyber-toggle[aria-expanded="true"].kyber-yellow {
     box-shadow: 0 0 0 1px rgba(255,255,255,.96), 0 0 0 2px rgba(125,211,252,.95), 0 0 7px var(--kyber-glow), inset 0 0 3px rgba(255,255,255,.88);
   }
@@ -723,14 +732,19 @@
   .fusion-variant-choice.kyber-blue { color: #f2fcff; background: radial-gradient(circle at 50% 28%, #f4fdff 0 12%, #20c8ff 60%, #0067c8 100%); border-color: #76e5ff; }
   .fusion-variant-choice.kyber-purple { color: #fff; background: radial-gradient(circle at 50% 28%, #fff4ff 0 12%, #ef55ff 58%, #a70bc9 100%); border-color: #ff8cff; }
   .fusion-variant-choice.kyber-yellow { color: #302600; background: radial-gradient(circle at 50% 28%, #fffef3 0 14%, #fff04a 60%, #d9ad00 100%); border-color: #fff477; }
+  .fusion-variant-choice.kyber-red { color: #fff5f5; background: radial-gradient(circle at 50% 28%, #fff5f5 0 14%, #ff3030 60%, #b00000 100%); border-color: #ff7777; }
   .fusion-variant-choice.scourge { color: #ffe4e6; background: linear-gradient(180deg, #7f1d1d, #170408); border-color: #ef4444; }
+  .req-pill.kyber-blank { --pill-bg: #343d4b; --pill-fg: #e5e7eb; border-color: #8795a8; }
+  .kyber-choice.kyber-blank.selected { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--accent); }
+  .fusion-owned-marker.kyber-blank, .fusion-variant-choice.kyber-blank, .next-req-pill.kyber-blank { background: #343d4b; color: #e5e7eb; border-color: #8795a8; }
+  .need-kyber-blank { color: #a6afbf; }
 </style>
 </head>
 <body>
 <div class="shell" id="shell">
 <div class="topbar">
 <div class="title">
-<h1>Droid Tycoon Reference v7.4.0</h1>
+<h1>Droid Tycoon Reference v7.5.1</h1>
 <div class="meta" id="profileMeta">Current tables through Rebirth 50</div>
 </div>
 <div class="controls">
@@ -812,10 +826,12 @@
 <button aria-label="Beskar" class="fusion-variant-choice beskar" data-fusion-variant="Beskar" title="Beskar" type="button">B</button>
 <button aria-label="Galactic" class="fusion-variant-choice galactic" data-fusion-variant="Galactic" title="Galactic" type="button">GA</button>
 <button aria-label="Stellar" class="fusion-variant-choice stellar" data-fusion-variant="Stellar" title="Stellar" type="button">ST</button>
+<button aria-label="Blank Kyber" class="fusion-variant-choice kyber-blank" data-fusion-variant="Kyber Blank" title="Blank Kyber" type="button">KU</button>
 <button aria-label="Kyber Green" class="fusion-variant-choice kyber" data-fusion-variant="Kyber" title="Kyber Green" type="button">K</button>
 <button aria-label="Kyber Blue" class="fusion-variant-choice kyber-blue" data-fusion-variant="Kyber Blue" title="Kyber Blue" type="button">KB</button>
 <button aria-label="Kyber Purple" class="fusion-variant-choice kyber-purple" data-fusion-variant="Kyber Purple" title="Kyber Purple" type="button">KP</button>
 <button aria-label="Kyber Yellow" class="fusion-variant-choice kyber-yellow" data-fusion-variant="Kyber Yellow" title="Kyber Yellow" type="button">KY</button>
+<button aria-label="Kyber Red" class="fusion-variant-choice kyber-red" data-fusion-variant="Kyber Red" title="Kyber Red" type="button">KR</button>
 <button aria-label="Scourge" class="fusion-variant-choice scourge" data-fusion-variant="Scourge" title="Scourge" type="button">S</button>
 </div>
 <div class="fusion-related" id="fusionRelated" hidden></div>
@@ -870,10 +886,12 @@
 </div>
 </div>
 <div class="kyber-popover" id="kyberPopover" role="menu" aria-label="Choose Kyber ownership color" hidden>
+  <button class="kyber-choice kyber-blank" type="button" data-variant="Kyber Blank" role="menuitemradio" aria-label="Blank Kyber" title="Blank Kyber"></button>
   <button class="kyber-choice kyber" type="button" data-variant="Kyber" role="menuitemradio" aria-label="Kyber Green" title="Kyber Green"></button>
   <button class="kyber-choice kyber-blue" type="button" data-variant="Kyber Blue" role="menuitemradio" aria-label="Kyber Blue" title="Kyber Blue"></button>
   <button class="kyber-choice kyber-purple" type="button" data-variant="Kyber Purple" role="menuitemradio" aria-label="Kyber Purple" title="Kyber Purple"></button>
   <button class="kyber-choice kyber-yellow" type="button" data-variant="Kyber Yellow" role="menuitemradio" aria-label="Kyber Yellow" title="Kyber Yellow"></button>
+  <button class="kyber-choice kyber-red" type="button" data-variant="Kyber Red" role="menuitemradio" aria-label="Kyber Red" title="Kyber Red"></button>
 </div>
 <div class="fusion-edit-popover" id="fusionEditPopover" role="menu" aria-label="Change fusion variance" hidden>
   <button aria-label="Default" class="fusion-owned-marker fusion-edit-choice default" data-edit-fusion-variant="Default" role="menuitemradio" title="Default" type="button"></button>
@@ -883,10 +901,12 @@
   <button aria-label="Beskar" class="fusion-owned-marker fusion-edit-choice beskar" data-edit-fusion-variant="Beskar" role="menuitemradio" title="Beskar" type="button"></button>
   <button aria-label="Galactic" class="fusion-owned-marker fusion-edit-choice galactic" data-edit-fusion-variant="Galactic" role="menuitemradio" title="Galactic" type="button"></button>
   <button aria-label="Stellar" class="fusion-owned-marker fusion-edit-choice stellar" data-edit-fusion-variant="Stellar" role="menuitemradio" title="Stellar" type="button"></button>
-  <button aria-label="Kyber Green" class="fusion-owned-marker fusion-edit-choice kyber" data-edit-fusion-variant="Kyber" role="menuitemradio" title="Kyber Green" type="button"></button>
+  <button aria-label="Blank Kyber" class="fusion-owned-marker fusion-edit-choice kyber-blank" data-edit-fusion-variant="Kyber Blank" role="menuitemradio" title="Blank Kyber" type="button"></button>
+<button aria-label="Kyber Green" class="fusion-owned-marker fusion-edit-choice kyber" data-edit-fusion-variant="Kyber" role="menuitemradio" title="Kyber Green" type="button"></button>
   <button aria-label="Kyber Blue" class="fusion-owned-marker fusion-edit-choice kyber-blue" data-edit-fusion-variant="Kyber Blue" role="menuitemradio" title="Kyber Blue" type="button"></button>
   <button aria-label="Kyber Purple" class="fusion-owned-marker fusion-edit-choice kyber-purple" data-edit-fusion-variant="Kyber Purple" role="menuitemradio" title="Kyber Purple" type="button"></button>
   <button aria-label="Kyber Yellow" class="fusion-owned-marker fusion-edit-choice kyber-yellow" data-edit-fusion-variant="Kyber Yellow" role="menuitemradio" title="Kyber Yellow" type="button"></button>
+  <button aria-label="Kyber Red" class="fusion-owned-marker fusion-edit-choice kyber-red" data-edit-fusion-variant="Kyber Red" role="menuitemradio" title="Kyber Red" type="button"></button>
   <button aria-label="Scourge" class="fusion-owned-marker fusion-edit-choice scourge" data-edit-fusion-variant="Scourge" role="menuitemradio" title="Scourge" type="button"></button>
 </div>
 <div class="help-tooltip" id="helpTooltip" role="tooltip" hidden></div>
@@ -900,10 +920,12 @@
     "Beskar",
     "Galactic",
     "Stellar",
+    "Kyber Blank",
     "Kyber",
     "Kyber Blue",
     "Kyber Purple",
     "Kyber Yellow",
+    "Kyber Red",
     "Scourge"
   ],
   "cycles": {
@@ -7707,7 +7729,7 @@ const DB = JSON.parse(document.getElementById('droid-db').textContent);
 const MAX_REBIRTH = Math.max(0, ...Object.values(DB.cycles || {}).flatMap((rows) => rows.flatMap((row) => row.requirements.map(([rb]) => rb))));
 const VARIANT_ORDER = DB.varianceOrder || ['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar','Kyber'];
 const VARIANT_RANK = Object.fromEntries(VARIANT_ORDER.map((v, i) => [v, i]));
-const VARIANT_CODE = {Default:'D', Gold:'G', Diamond:'DI', Rainbow:'R', Beskar:'B', Galactic:'GA', Stellar:'ST', Kyber:'K', 'Kyber Blue':'KB', 'Kyber Purple':'KP', 'Kyber Yellow':'KY', Scourge:'S'};
+const VARIANT_CODE = {Default:'D', Gold:'G', Diamond:'DI', Rainbow:'R', Beskar:'B', Galactic:'GA', Stellar:'ST', 'Kyber Blank':'KU', Kyber:'K', 'Kyber Blue':'KB', 'Kyber Purple':'KP', 'Kyber Yellow':'KY', 'Kyber Red':'KR', Scourge:'S'};
 const CODE_TO_VARIANT = Object.fromEntries(Object.entries(VARIANT_CODE).map(([k, v]) => [v, k]));
 
 function validateDB() {
@@ -8319,7 +8341,7 @@ function clearAllProgress() {
 }
 function satisfiesRequirement(ownedVariant, neededVariant) {
   if (!ownedVariant || !neededVariant) return false;
-  if (ownedVariant === 'Scourge') return !['Kyber Blue', 'Kyber Purple', 'Kyber Yellow'].includes(neededVariant);
+  if (ownedVariant === 'Scourge') return !['Kyber Blue', 'Kyber Purple', 'Kyber Yellow', 'Kyber Red'].includes(neededVariant);
   if (neededVariant === 'Scourge') return ownedVariant === 'Scourge';
   return (VARIANT_RANK[ownedVariant] ?? -1) >= (VARIANT_RANK[neededVariant] ?? 0);
 }
@@ -8388,7 +8410,7 @@ function needText(cls, text) { return `<span class="need-text ${cls}">${text}</s
 function reqPillClass(variant) {
   return String(variant || 'Default').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
-function variantDisplayLabel(variant) { return variant === 'Kyber' ? 'Kyber Green' : variant; }
+function variantDisplayLabel(variant) { return variant === 'Kyber' ? 'Kyber Green' : variant === 'Kyber Blank' ? 'Blank Kyber' : variant; }
 function groupedRequirements(row) {
   const grouped = Object.fromEntries(VARIANT_ORDER.map((variant) => [variant, []]));
   for (const [rb, code] of row.requirements) {
@@ -8430,7 +8452,7 @@ function reqPillStrip(row, cycle) {
     const tooltip = [requirementTooltip, coverageTooltip].filter(Boolean).join('. ');
     return reqPill(variant, label, covered, active, !labelValue, active, tooltip);
   };
-  const kyberVariants = ['Kyber','Kyber Blue','Kyber Purple','Kyber Yellow'];
+  const kyberVariants = ['Kyber Blank','Kyber','Kyber Blue','Kyber Purple','Kyber Yellow','Kyber Red'];
   const kyberRequirements = kyberVariants.flatMap((variant) => (grouped[variant] || []).map((rb) => ({variant, rb})));
   const requiredKyber = hardestVariant(...kyberRequirements.map((req) => req.variant));
   const selectedKyber = kyberVariants.includes(selected) ? selected : '';
